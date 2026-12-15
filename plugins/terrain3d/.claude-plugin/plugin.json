@@ -1,0 +1,10 @@
+{
+  "name": "terrain3d",
+  "version": "0.1.1",
+  "description": "Unofficial helper for Terrain3D (TokisanGames/Terrain3D 1.1), the editable terrain for Godot 4: regions, sculpting and painting, heightmap import, height queries, collision, foliage and performance. Not affiliated with Terrain3D or its authors.",
+  "author": { "name": "AIONS", "url": "https://github.com/aionstech" },
+  "homepage": "https://github.com/aionstech/claude-plugins/tree/main/plugins/terrain3d",
+  "repository": "https://github.com/aionstech/claude-plugins",
+  "license": "MIT",
+  "keywords": ["godot", "terrain", "terrain3d", "gdextension", "game-development"]
+}

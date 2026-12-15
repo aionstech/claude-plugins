@@ -1,0 +1,28 @@
+{
+  "name": "aions-plugins",
+  "owner": { "name": "AIONS", "url": "https://github.com/aionstech" },
+  "metadata": {
+    "description": "Claude plugins for game developers from AIONS: unofficial helpers for Jolt Physics and Terrain3D.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "jolt-physics",
+      "source": "./plugins/jolt-physics",
+      "description": "Unofficial helper for the Jolt Physics C++ library: setup, bodies, shapes, layers, vehicles, characters, determinism, and Godot/Unity integration.",
+      "version": "0.1.2",
+      "author": { "name": "AIONS" },
+      "license": "MIT",
+      "keywords": ["physics", "jolt", "game-development", "c++"]
+    },
+    {
+      "name": "terrain3d",
+      "source": "./plugins/terrain3d",
+      "description": "Unofficial helper for Terrain3D, the editable terrain for Godot 4: regions, sculpting, heightmaps, height queries, collision, foliage and performance.",
+      "version": "0.1.1",
+      "author": { "name": "AIONS" },
+      "license": "MIT",
+      "keywords": ["godot", "terrain", "terrain3d", "game-development"]
+    }
+  ]
+}
