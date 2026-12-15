@@ -6,7 +6,7 @@ C# Bindings need to be rebuilt after building Terrain3D. At this point in time, 
 How To Generate Bindings
 ------------------------
 
-1. Compile Terrain3D as shown in [Building from Source](building_from_source.md).
+1. Compile Terrain3D as shown in [Building from Source](https://terrain3d.readthedocs.io/en/stable/docs/building_from_source.html).
 1. Clone the [CSharp-Wrapper-Generator-for-GDExtension](https://github.com/Delsin-Yu/CSharp-Wrapper-Generator-for-GDExtension) repo.
 1. Load the CSharp Wrapper Generator project in the .NET version of Godot.
 1. Build the C# project.

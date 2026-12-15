@@ -1,3 +1,9 @@
+# Jolt Physics HelloWorld
+Copied from the Jolt Physics repository (MIT licence, Copyright 2021 Jorrit Rouwe). The minimal setup, step and shutdown sequence.
+
+## HelloWorld.cpp
+
+```cpp
 // Jolt Physics Library (https://github.com/jrouwe/JoltPhysics)
 // SPDX-FileCopyrightText: 2025 Jorrit Rouwe
 // SPDX-License-Identifier: CC0-1.0
@@ -367,3 +373,4 @@ int main(int argc, char** argv)
 
 	return 0;
 }
+```

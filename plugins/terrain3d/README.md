@@ -23,4 +23,4 @@ The `terrain3d` skill loads when you ask about Terrain3D: installing and enablin
 - `skills/terrain3d/references/api.md`: the full Terrain3D API (12 classes)
 - `skills/terrain3d/references/docs/`: Terrain3D's documentation pages
 
-Files copied from Terrain3D are © 2023-2026 Cory Petkovsek, Roope Palmroos and contributors, under the MIT license (see `LICENSE-TERRAIN3D`).
+Files copied from Terrain3D are © 2023-2026 Cory Petkovsek, Roope Palmroos and contributors, under the MIT license; both licences are in `LICENSE`.

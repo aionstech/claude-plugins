@@ -21,7 +21,7 @@ They are exactly the same construction as the releases except for the commit use
 :target: ../_images/build_artifact.png
 ```
 
-If have trouble with the unsigned macOS released builds or wish to contribute, learn how to [Build from Source](building_from_source.md) on your own system.
+If have trouble with the unsigned macOS released builds or wish to contribute, learn how to [Build from Source](https://terrain3d.readthedocs.io/en/stable/docs/building_from_source.html) on your own system.
 
 
 ## PR Builds

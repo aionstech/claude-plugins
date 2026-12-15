@@ -7,7 +7,7 @@ description: >
   "Jolt is not colliding", "Jolt crashes on startup", "build Jolt as a DLL", "Jolt in Godot",
   "Jolt determinism", or asks how a Jolt class, shape, constraint or the simulation step works.
 metadata:
-  version: "0.1.1"
+  version: "0.1.3"
   jolt-version: "5.7.0 (master, 2026-12-14)"
 ---
 
@@ -21,8 +21,8 @@ These notes match Jolt 5.7.0. For a newer version, check `references/api-changes
 
 1. Find the type in `references/api-index.md`, then read that header in the user's Jolt source when available. Header comments are Jolt's reference docs.
 2. For behavior (layers, sleeping, CCD, determinism, threading rules), read the matching section of `references/architecture.md` rather than answering from memory.
-3. For setup code, start from `examples/hello-world.cpp`. For cars, start from `examples/vehicle-constraint-test.cpp`.
-4. For build questions (CMake options, platforms, shared library, double precision), read `references/build.md`.
+3. For setup code, start from `examples/hello-world.md`. For cars, start from `examples/vehicle-constraint.md`.
+4. For build questions (CMake options, platforms, shared library, double precision), point to `Build/README.md` in the Jolt repository (https://github.com/jrouwe/JoltPhysics/blob/master/Build/README.md) and the user's own checkout of it.
 5. Point to the Samples demo that shows the feature (for example `Samples/Tests/Vehicle/VehicleConstraintTest.cpp`) so the user can run it.
 
 ## Required setup order
@@ -60,7 +60,7 @@ Wheeled vehicles are a `VehicleConstraint` on a rigid body, driven by a controll
 - Create it with `new VehicleConstraint(carBody, settings)`, then add it to the system with `AddConstraint` and as a step listener with `AddStepListener`.
 - Set a collision tester: `VehicleCollisionTesterRay` (cheapest), `VehicleCollisionTesterCastSphere` or `VehicleCollisionTesterCastCylinder` (smoothest over kerbs and edges).
 - Drive each frame with `static_cast<WheeledVehicleController *>(constraint->GetController())->SetDriverInput(forward, right, brake, handBrake)`, and wake the body when input is non-zero.
-- Read the tuning values (suspension frequency and damping, tire friction curves, engine torque curve, gear ratios, anti-roll bars) from `examples/vehicle-constraint-test.cpp` before inventing numbers.
+- Read the tuning values (suspension frequency and damping, tire friction curves, engine torque curve, gear ratios, anti-roll bars) from `examples/vehicle-constraint.md` before inventing numbers.
 - Motorcycles use `MotorcycleController`; tanks use `TrackedVehicleController`.
 
 ## Characters

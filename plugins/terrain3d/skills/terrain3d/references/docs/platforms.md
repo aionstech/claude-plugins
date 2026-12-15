@@ -47,7 +47,7 @@ $ xattr -dr com.apple.quarantine addons/terrain_3d/bin/libterrain.macos.release.
 You can also [read comments and workarounds](https://github.com/TokisanGames/Terrain3D/issues/227)
 from other users. 
 
-If bypassing Apple security is not working, or if approaching a release date, macOS users should [build from source](building_from_source.md) so you can sign the binaries with your own developer account.
+If bypassing Apple security is not working, or if approaching a release date, macOS users should [build from source](https://terrain3d.readthedocs.io/en/stable/docs/building_from_source.html) so you can sign the binaries with your own developer account.
 
 
 ## IOS
@@ -104,7 +104,7 @@ As of Terrain3D v0.9.1 and Godot 4.2, the first generation Steam Deck is reporte
 The user got it working with the following:
 * Use SteamOS 3.5.7
 * Install `glibc` and `linux-api-headers` in addition to the standard Godot dependencies
-* [Build from source](building_from_source.md)
+* [Build from source](https://terrain3d.readthedocs.io/en/stable/docs/building_from_source.html)
 
 Further reading:
 * [Issue 220](https://github.com/TokisanGames/Terrain3D/issues/220#issuecomment-1837552459)

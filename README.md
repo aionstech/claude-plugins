@@ -38,4 +38,4 @@ Run `/plugin marketplace update aions-plugins` to pick up new versions.
 
 ## Licence
 
-The plugin text written by AIONS is MIT-licensed (see [LICENSE](LICENSE)). Bundled documentation and examples keep their own MIT licences: `plugins/jolt-physics/LICENSE-JOLT` and `plugins/terrain3d/LICENSE-TERRAIN3D`.
+The plugin text written by AIONS is MIT-licensed (see [LICENSE](LICENSE)). Bundled documentation and examples keep their own MIT licences, included in each plugin's `LICENSE` file.

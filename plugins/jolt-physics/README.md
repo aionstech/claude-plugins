@@ -22,8 +22,7 @@ The `jolt-physics` skill loads when you ask about Jolt: setting it up, creating 
 - `skills/jolt-physics/SKILL.md`: setup order, common pitfalls, vehicles, characters, engine integration
 - `skills/jolt-physics/references/architecture.md`: Jolt's `Docs/Architecture.md`
 - `skills/jolt-physics/references/api-changes.md`: breaking API changes by version
-- `skills/jolt-physics/references/build.md`: Jolt's build instructions
 - `skills/jolt-physics/references/api-index.md`: every public header and the types it declares
-- `skills/jolt-physics/examples/`: HelloWorld and the wheeled vehicle sample
+- `skills/jolt-physics/examples/`: HelloWorld and the wheeled vehicle sample, as Markdown
 
-Files copied from Jolt are © 2021 Jorrit Rouwe under the MIT license (see `LICENSE-JOLT`).
+Files copied from Jolt are © 2021 Jorrit Rouwe under the MIT license; both licences are in `LICENSE`.

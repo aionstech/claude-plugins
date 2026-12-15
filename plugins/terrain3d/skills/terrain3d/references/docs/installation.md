@@ -29,7 +29,7 @@ If the demo isn't working for you, watch the [tutorial videos](tutorial_videos.m
 Continue below to [In Your Own Scene](#in-your-own-scene).
 
 ### From Github
-1. Download the [latest binary release](https://github.com/TokisanGames/Terrain3D/releases) or [build the plugin from source](building_from_source.md).
+1. Download the [latest binary release](https://github.com/TokisanGames/Terrain3D/releases) or [build the plugin from source](https://terrain3d.readthedocs.io/en/stable/docs/building_from_source.html).
 2. Run Godot using the console executable so you can see error messages.
 3. Create a new project.
 4. In your filesystem, copy the `addons` and `demo` folders from the zip file into your Godot project folder.
