@@ -8,7 +8,7 @@ description: >
   white, black or checkered", "Unable to load addon script terrain_3d", "Terrain3D performance",
   or asks about any Terrain3D class such as Terrain3DData, Terrain3DMaterial or Terrain3DAssets.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   terrain3d-version: "1.1.0-stable (Godot 4.5 and later)"
 ---
 

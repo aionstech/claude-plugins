@@ -1,6 +1,7 @@
 {
-  "name": "jolt-physics",
-  "version": "0.1.3",
+  "name": "aions-jolt-physics",
+  "displayName": "Jolt Physics helper by AIONS (unofficial)",
+  "version": "0.1.4",
   "description": "Unofficial helper for the Jolt Physics C++ library (jrouwe/JoltPhysics 5.7): setup, bodies, shapes, layers, vehicles, characters, determinism, and Godot/Unity integration. Not affiliated with Jolt Physics.",
   "author": {
     "name": "AIONS",

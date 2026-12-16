@@ -10,7 +10,7 @@ In Claude Code:
 
 ```
 /plugin marketplace add aionstech/claude-plugins
-/plugin install terrain3d@aions-plugins
+/plugin install aions-terrain3d@aions-plugins
 ```
 
 ## What it does

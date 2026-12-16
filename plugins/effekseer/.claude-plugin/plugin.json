@@ -1,6 +1,7 @@
 {
-  "name": "effekseer",
-  "version": "0.1.0",
+  "name": "aions-effekseer",
+  "displayName": "Effekseer helper by AIONS (unofficial)",
+  "version": "0.1.1",
   "description": "Unofficial helper for Effekseer (effekseer/Effekseer 1.80), the open-source particle effect editor and runtime: authoring nodes, triggers and dynamic parameters, exporting, and playing effects in Unity, Godot 4, Unreal Engine and C++. Not affiliated with the Effekseer project.",
   "author": {
     "name": "AIONS",

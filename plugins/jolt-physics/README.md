@@ -10,7 +10,7 @@ In Claude Code:
 
 ```
 /plugin marketplace add aionstech/claude-plugins
-/plugin install jolt-physics@aions-plugins
+/plugin install aions-jolt-physics@aions-plugins
 ```
 
 ## What it does
