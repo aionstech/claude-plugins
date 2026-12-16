@@ -1,7 +1,7 @@
 Troubleshooting
 =================
 
-Terrain3D is working for thousands of users. If you're having trouble you've likely missed a step or an important piece of documentation. Ensure you are using the [console version of Godot](#using-the-console), and have reviewed the [installation instructions](installation.md) before continuing.
+Terrain3D is working for thousands of users. If you're having trouble you've likely missed a step or an important piece of documentation. Ensure you are using the [console version of Godot](#using-the-console), and have reviewed the [installation instructions](https://terrain3d.readthedocs.io/en/stable/docs/installation.html) before continuing.
 
 You can also watch the [tutorial videos](tutorial_videos.md) which show proper installation and setup, and read [Tips](tips.md) which may have other helpful information.
 
@@ -29,13 +29,13 @@ Basically, the binary library file isn't where it's supposed to be. The error me
 
 ### There are no tools. The texture list is blank
 
-Ensure the plugin is [installed properly](installation.md) and enabled in the project settings. 
+Ensure the plugin is [installed properly](https://terrain3d.readthedocs.io/en/stable/docs/installation.html) and enabled in the project settings. 
 
 Then, click the Terrain3D node in the Scene panel to activate the tools and asset dock.
 
 ### The editor tools panel is there, but the buttons are blank or missing
 
-Restart Godot twice before using it. Review the [installation instructions](installation.md).
+Restart Godot twice before using it. Review the [installation instructions](https://terrain3d.readthedocs.io/en/stable/docs/installation.html).
 
 ### Start up is very slow
 

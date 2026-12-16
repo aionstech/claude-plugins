@@ -8,7 +8,7 @@ description: >
   white, black or checkered", "Unable to load addon script terrain_3d", "Terrain3D performance",
   or asks about any Terrain3D class such as Terrain3DData, Terrain3DMaterial or Terrain3DAssets.
 metadata:
-  version: "0.1.8"
+  version: "0.1.9"
   terrain3d-version: "1.1.0-stable (Godot 4.5 and later)"
 ---
 
@@ -16,12 +16,12 @@ metadata:
 
 Terrain3D is a C++ GDExtension terrain for Godot 4 (MIT license). It renders a geometry clipmap: one mesh with built-in LODs that recenters on the camera every so often, while the GPU reads heights from the heightmap. Only the **regions** that are sculpted or painted cost memory and disk space; everything outside them is flat, hidden, or shader-generated background noise with no collision.
 
-These notes match Terrain3D 1.1.0, which needs Godot 4.5 or later. Check `references/docs/installation.md` and the release notes before trusting them for another version.
+These notes match Terrain3D 1.1.0, which needs Godot 4.5 or later. Check the official setup page (https://terrain3d.readthedocs.io/en/stable/docs/installation.html) and the release notes before trusting them for another version.
 
 ## How to answer
 
 1. For any class, property, method or signal, look it up in `references/api.md` (generated from Terrain3D's own class docs) rather than answering from memory. Names changed across 0.9, 1.0 and 1.1.
-2. For a topic, read the matching page in `references/docs/`: `installation.md`, `user_interface.md`, `texture_prep.md`, `texture_painting.md`, `heightmaps.md`, `import_export.md`, `collision.md`, `instancer.md`, `navigation.md`, `occlusion_culling.md`, `performance.md`, `tips.md`, `troubleshooting.md`, `programming_languages.md`, `system_architecture.md`, `data_format.md`, `controlmap_format.md`, `shader_design.md`, `displacement.md`, `environment.md`, `platforms.md`. For building Terrain3D from source, link to https://terrain3d.readthedocs.io/en/stable/docs/building_from_source.html.
+2. For a topic, read the matching page in `references/docs/`: `user_interface.md`, `texture_prep.md`, `texture_painting.md`, `heightmaps.md`, `import_export.md`, `collision.md`, `instancer.md`, `navigation.md`, `occlusion_culling.md`, `performance.md`, `tips.md`, `troubleshooting.md`, `programming_languages.md`, `system_architecture.md`, `data_format.md`, `controlmap_format.md`, `shader_design.md`, `displacement.md`, `environment.md`, `platforms.md`. For building Terrain3D from source, link to https://terrain3d.readthedocs.io/en/stable/docs/building_from_source.html.
 3. Give GDScript first. For C#, use the generated bindings (`using TokisanGames;`) described in `programming_languages.md`.
 
 ## Installing and turning it on
