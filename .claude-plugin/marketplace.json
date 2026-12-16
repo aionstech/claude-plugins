@@ -29,7 +29,7 @@
       "name": "aions-terrain3d",
       "source": "./plugins/terrain3d",
       "description": "Unofficial helper for Terrain3D, the editable terrain for Godot 4: regions, sculpting, heightmaps, height queries, collision, foliage and performance.",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "author": {
         "name": "AIONS"
       },
