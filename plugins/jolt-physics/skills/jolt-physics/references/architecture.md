@@ -15,15 +15,15 @@ We use a pretty traditional physics engine setup, so \ref Body "bodies" in our s
 ## Types {#body-types}
 
 Bodies can either be:
-- [static](@ref EMotionType) (not moving or simulating)
-- [dynamic](@ref EMotionType) (moved by forces) or
-- [kinematic](@ref EMotionType) (moved by velocities only).
+- static (not moving or simulating)
+- dynamic (moved by forces) or
+- kinematic (moved by velocities only).
 
-Moving bodies have a [MotionProperties](@ref MotionProperties) object that contains information about the movement of the object. Static bodies do not have this to save space (but they can be configured to have it if a static body needs to become dynamic during its lifetime by setting [BodyCreationSettings::mAllowDynamicOrKinematic](@ref BodyCreationSettings::mAllowDynamicOrKinematic)).
+Moving bodies have a MotionProperties object that contains information about the movement of the object. Static bodies do not have this to save space (but they can be configured to have it if a static body needs to become dynamic during its lifetime by setting BodyCreationSettings::mAllowDynamicOrKinematic).
 
 ## Creating Bodies {#creating-bodies}
 
-Bodies are inserted into the [PhysicsSystem](@ref PhysicsSystem) and interacted with through the [BodyInterface](@ref BodyInterface).
+Bodies are inserted into the PhysicsSystem and interacted with through the BodyInterface.
 
 The general life cycle of a body is:
 
@@ -45,13 +45,13 @@ You can call AddBody, RemoveBody, AddBody, RemoveBody to temporarily remove and 
 
 ## Mass Properties {#mass-properties}
 
-By default, the mass and inertia of a body are automatically calculated from its shape and density. This behavior is controlled by [BodyCreationSettings::mOverrideMassProperties](@ref BodyCreationSettings::mOverrideMassProperties) (see [EOverrideMassProperties](@ref EOverrideMassProperties)):
+By default, the mass and inertia of a body are automatically calculated from its shape and density. This behavior is controlled by BodyCreationSettings::mOverrideMassProperties (see EOverrideMassProperties):
 
 * EOverrideMassProperties::CalculateMassAndInertia (default) - Both mass and inertia are derived from the shape density.
-* EOverrideMassProperties::CalculateInertia - The mass is taken from [BodyCreationSettings::mMassPropertiesOverride](@ref BodyCreationSettings::mMassPropertiesOverride).mMass and the inertia is calculated from the shape density and then scaled to match the provided mass.
-* EOverrideMassProperties::MassAndInertiaProvided - Both mass and inertia are taken directly from [BodyCreationSettings::mMassPropertiesOverride](@ref BodyCreationSettings::mMassPropertiesOverride). This is required for shapes that cannot compute their own mass and inertia, such as [MeshShape](@ref MeshShape).
+* EOverrideMassProperties::CalculateInertia - The mass is taken from BodyCreationSettings::mMassPropertiesOverride.mMass and the inertia is calculated from the shape density and then scaled to match the provided mass.
+* EOverrideMassProperties::MassAndInertiaProvided - Both mass and inertia are taken directly from BodyCreationSettings::mMassPropertiesOverride. This is required for shapes that cannot compute their own mass and inertia, such as MeshShape.
 
-The [BodyCreationSettings::mInertiaMultiplier](@ref BodyCreationSettings::mInertiaMultiplier) can be used to scale the calculated inertia tensor. A value larger than 1 makes the body harder to rotate (as if mass is distributed further from the center), and a value smaller than 1 makes it easier to rotate. This applies whenever the inertia is computed by the system (i.e. not when `MassAndInertiaProvided` is used).
+The BodyCreationSettings::mInertiaMultiplier can be used to scale the calculated inertia tensor. A value larger than 1 makes the body harder to rotate (as if mass is distributed further from the center), and a value smaller than 1 makes it easier to rotate. This applies whenever the inertia is computed by the system (i.e. not when `MassAndInertiaProvided` is used).
 
 Creating a dynamic mesh body with explicit mass and inertia:
 
@@ -67,7 +67,7 @@ Using the shape's inertia but scaling it up to make a body more resistant to rot
 
 ## Degrees of Freedom {#degrees-of-freedom}
 
-By default, dynamic and kinematic bodies are free to translate and rotate along all three world-space axes. You can restrict this using [BodyCreationSettings::mAllowedDOFs](@ref BodyCreationSettings::mAllowedDOFs) which takes a combination of flags from [EAllowedDOFs](@ref EAllowedDOFs):
+By default, dynamic and kinematic bodies are free to translate and rotate along all three world-space axes. You can restrict this using BodyCreationSettings::mAllowedDOFs which takes a combination of flags from EAllowedDOFs:
 
 * EAllowedDOFs::TranslationX, EAllowedDOFs::TranslationY, EAllowedDOFs::TranslationZ - Allow translation along the respective world-space axis.
 * EAllowedDOFs::RotationX, EAllowedDOFs::RotationY, EAllowedDOFs::RotationZ - Allow rotation around the respective world-space axis.
@@ -78,7 +78,7 @@ Note that EAllowedDOFs::None is not valid and will crash. Use a static body inst
 
 ## Friction and Restitution {#friction-and-restitution}
 
-Each body has a friction and a restitution value, set through [BodyCreationSettings::mFriction](@ref BodyCreationSettings::mFriction) and [BodyCreationSettings::mRestitution](@ref BodyCreationSettings::mRestitution). Both are dimensionless numbers, usually in the range [0, 1]:
+Each body has a friction and a restitution value, set through BodyCreationSettings::mFriction and BodyCreationSettings::mRestitution. Both are dimensionless numbers, usually in the range [0, 1]:
 
 * Friction - Controls how much a body resists sliding against another surface. A value of 0 means no friction (perfectly slippery), and a value of 1 means the friction force equals the normal force pressing the two bodies together.
 * Restitution - Controls how elastic (bouncy) a collision is. A value of 0 means a completely inelastic collision (no bounce), and a value of 1 means a completely elastic collision (full bounce).
@@ -90,30 +90,30 @@ When two bodies collide, their individual friction and restitution values are co
 * Friction - Geometric mean (`sqrt(friction1 * friction2)`)
 * Restitution - Maximum (`max(restitution1, restitution2)`)
 
-You can override these defaults per `PhysicsSystem` using [PhysicsSystem::SetCombineFriction](@ref PhysicsSystem::SetCombineFriction) and [PhysicsSystem::SetCombineRestitution](@ref PhysicsSystem::SetCombineRestitution). The combine function receives both bodies and their sub shape IDs (an indication of where the contact was), so you can implement per-material behavior:
+You can override these defaults per `PhysicsSystem` using PhysicsSystem::SetCombineFriction and PhysicsSystem::SetCombineRestitution. The combine function receives both bodies and their sub shape IDs (an indication of where the contact was), so you can implement per-material behavior:
 
-	physics_system.SetCombineFriction([](const JPH::Body &inBody1, const JPH::SubShapeID &, const JPH::Body &inBody2, const JPH::SubShapeID &)
+	physics_system.SetCombineFriction([] (const JPH::Body &inBody1, const JPH::SubShapeID &, const JPH::Body &inBody2, const JPH::SubShapeID &)
 	{
 		// Use the minimum friction of the two bodies instead of the geometric mean
 		return min(inBody1.GetFriction(), inBody2.GetFriction());
 	});
 
-Friction and restitution can be changed after body creation using [BodyInterface::SetFriction](@ref BodyInterface::SetFriction) and [BodyInterface::SetRestitution](@ref BodyInterface::SetRestitution).
+Friction and restitution can be changed after body creation using BodyInterface::SetFriction and BodyInterface::SetRestitution.
 
-To vary friction or restitution per triangle of a [MeshShape](@ref MeshShape) see the following [example](https://github.com/jrouwe/JoltPhysics/blob/master/Samples/Tests/General/FrictionPerTriangleTest.cpp).
+To vary friction or restitution per triangle of a MeshShape see the following [example](https://github.com/jrouwe/JoltPhysics/blob/master/Samples/Tests/General/FrictionPerTriangleTest.cpp).
 
 ## Linear and Angular Damping {#linear-and-angular-damping}
 
 Damping gradually reduces the velocity of a body over time, simulating energy loss due to air resistance or internal friction. It is applied every simulation step, independently of any contact or constraint forces.
 
-Two damping coefficients are available on [BodyCreationSettings](@ref BodyCreationSettings):
+Two damping coefficients are available on BodyCreationSettings:
 
-* [mLinearDamping](@ref BodyCreationSettings::mLinearDamping) - Reduces linear velocity according to `dv/dt = -c * v`.
-* [mAngularDamping](@ref BodyCreationSettings::mAngularDamping) - Reduces angular velocity according to `dw/dt = -c * w`.
+* mLinearDamping - Reduces linear velocity according to `dv/dt = -c * v`.
+* mAngularDamping - Reduces angular velocity according to `dw/dt = -c * w`.
 
 Both values must be zero or positive and are usually close to 0. A value of 0 disables the respective damping entirely. Higher values cause the body to slow down more quickly.
 
-These can be changed after body creation using [MotionProperties::SetLinearDamping](@ref MotionProperties::SetLinearDamping) and [MotionProperties::SetAngularDamping](@ref MotionProperties::SetAngularDamping), accessed via [Body::GetMotionProperties](@ref Body::GetMotionProperties).
+These can be changed after body creation using MotionProperties::SetLinearDamping and MotionProperties::SetAngularDamping, accessed via Body::GetMotionProperties.
 
 Creating a body that comes to rest quickly and does not spin for long:
 
@@ -125,9 +125,9 @@ Note that damping is a simple exponential decay and is not physically based.
 
 ## Multithreaded Access {#multi-threaded-access}
 
-Jolt is designed to be accessed from multiple threads so the body interface comes in two flavors: A locking and a non-locking variant. The locking variant uses a mutex array (a fixed size array of mutexes, bodies are associated with a mutex through hashing and multiple bodies use the same mutex, see [MutexArray](@ref MutexArray)) to prevent concurrent access to the same body. The non-locking variant doesn't use mutexes, so requires the user to be careful.
+Jolt is designed to be accessed from multiple threads so the body interface comes in two flavors: A locking and a non-locking variant. The locking variant uses a mutex array (a fixed size array of mutexes, bodies are associated with a mutex through hashing and multiple bodies use the same mutex, see MutexArray) to prevent concurrent access to the same body. The non-locking variant doesn't use mutexes, so requires the user to be careful.
 
-In general, body ID's ([BodyID](@ref BodyID)) are used to refer to bodies. You can access a body through the following construct:
+In general, body ID's (BodyID) are used to refer to bodies. You can access a body through the following construct:
 
 	JPH::BodyLockInterface lock_interface = physics_system.GetBodyLockInterface(); // Or GetBodyLockInterfaceNoLock
 	JPH::BodyID body_id = ...; // Obtain ID to body
@@ -144,9 +144,9 @@ In general, body ID's ([BodyID](@ref BodyID)) are used to refer to bodies. You c
 		}
 	}
 
-When another thread has removed the body between the time the body ID was obtained and the lock, the lock will fail. While the lock is taken, other threads cannot modify the body, so it is safe to work with it. Each body ID contains a sequence number, so body ID's will only be reused after many add/remove cycles. To write to a body use [BodyLockWrite](@ref BodyLockWrite).
+When another thread has removed the body between the time the body ID was obtained and the lock, the lock will fail. While the lock is taken, other threads cannot modify the body, so it is safe to work with it. Each body ID contains a sequence number, so body ID's will only be reused after many add/remove cycles. To write to a body use BodyLockWrite.
 
-You cannot use BodyLockRead to lock multiple bodies (if two threads lock the same bodies in opposite order you'll get a deadlock). Use [BodyLockMultiRead](@ref BodyLockMultiRead) or [BodyLockMultiWrite](@ref BodyLockMultiWrite) to lock them in a consistent order.
+You cannot use BodyLockRead to lock multiple bodies (if two threads lock the same bodies in opposite order you'll get a deadlock). Use BodyLockMultiRead or BodyLockMultiWrite to lock them in a consistent order.
 
 Note that a lot of convenience functions are exposed through the BodyInterface, but not all functionality is available, so you may need to lock the body to get the pointer and then call the function directly on the body.
 
@@ -167,30 +167,30 @@ If you are accessing the physics system from multiple threads, you should probab
 
 Each body has a shape attached that determines the collision volume. The following shapes are available (in order of computational complexity):
 
-* [SphereShape](@ref SphereShape) - A sphere centered around zero.
-* [BoxShape](@ref BoxShape) - A box centered around zero.
-* [CapsuleShape](@ref CapsuleShape) - A capsule centered around zero.
-* [TaperedCapsuleShape](@ref TaperedCapsuleShape) - A capsule with different radii at the bottom and top.
-* [CylinderShape](@ref CylinderShape) - A cylinder shape. Note that cylinders are the least stable of all shapes, so use another shape if possible.
-* [TaperedCylinderShape](@ref TaperedCylinderShape) - A cylinder with different radii at the bottom and top. Note that cylinders are the least stable of all shapes, so use another shape if possible.
-* [ConvexHullShape](@ref ConvexHullShape) - A convex hull defined by a set of points.
-* [TriangleShape](@ref TriangleShape) - A single triangle. Use a MeshShape if you have multiple triangles.
-* [PlaneShape](@ref PlaneShape) - An infinite plane. Negative half space is considered solid.
-* [StaticCompoundShape](@ref StaticCompoundShape) - A shape containing other shapes. This shape is constructed once and cannot be changed afterwards. Child shapes are organized in a tree to speed up collision detection.
-* [MutableCompoundShape](@ref MutableCompoundShape) - A shape containing other shapes. This shape can be constructed/changed at runtime and trades construction time for runtime performance. Child shapes are organized in a list to make modification easy.
-* [MeshShape](@ref MeshShape) - A shape consisting of triangles. They are mostly used for static geometry.
-* [HeightFieldShape](@ref HeightFieldShape) - A shape consisting of NxN points that define the height at each point, very suitable for representing hilly terrain. Any body that uses this shape needs to be static.
-* [EmptyShape](@ref EmptyShape) - A shape that collides with nothing and that can be used as a placeholder or for dummy bodies.
+* SphereShape - A sphere centered around zero.
+* BoxShape - A box centered around zero.
+* CapsuleShape - A capsule centered around zero.
+* TaperedCapsuleShape - A capsule with different radii at the bottom and top.
+* CylinderShape - A cylinder shape. Note that cylinders are the least stable of all shapes, so use another shape if possible.
+* TaperedCylinderShape - A cylinder with different radii at the bottom and top. Note that cylinders are the least stable of all shapes, so use another shape if possible.
+* ConvexHullShape - A convex hull defined by a set of points.
+* TriangleShape - A single triangle. Use a MeshShape if you have multiple triangles.
+* PlaneShape - An infinite plane. Negative half space is considered solid.
+* StaticCompoundShape - A shape containing other shapes. This shape is constructed once and cannot be changed afterwards. Child shapes are organized in a tree to speed up collision detection.
+* MutableCompoundShape - A shape containing other shapes. This shape can be constructed/changed at runtime and trades construction time for runtime performance. Child shapes are organized in a list to make modification easy.
+* MeshShape - A shape consisting of triangles. They are mostly used for static geometry.
+* HeightFieldShape - A shape consisting of NxN points that define the height at each point, very suitable for representing hilly terrain. Any body that uses this shape needs to be static.
+* EmptyShape - A shape that collides with nothing and that can be used as a placeholder or for dummy bodies.
 
 Next to this there are a number of decorator shapes that change the behavior of their children:
 
-* [ScaledShape](@ref ScaledShape) - This shape can scale a child shape. Note that if a shape is rotated first and then scaled, you can introduce shearing which is not supported by the library.
-* [RotatedTranslatedShape](@ref RotatedTranslatedShape) - This shape can rotate and translate a child shape, it can e.g. be used to offset a sphere from the origin.
-* [OffsetCenterOfMassShape](@ref OffsetCenterOfMassShape) - This shape does not change its child shape but it does shift the calculated center of mass for that shape. It allows you to e.g. shift the center of mass of a vehicle down to improve its handling.
+* ScaledShape - This shape can scale a child shape. Note that if a shape is rotated first and then scaled, you can introduce shearing which is not supported by the library.
+* RotatedTranslatedShape - This shape can rotate and translate a child shape, it can e.g. be used to offset a sphere from the origin.
+* OffsetCenterOfMassShape - This shape does not change its child shape but it does shift the calculated center of mass for that shape. It allows you to e.g. shift the center of mass of a vehicle down to improve its handling.
 
 ### Sub Shape IDs {#sub-shape-ids}
 
-A [SubShapeID](@ref SubShapeID) is a compact 32-bit identifier that encodes the full path through a shape hierarchy down to a specific leaf element, such as a triangle in a [MeshShape](@ref MeshShape) or a child shape within a [CompoundShape](@ref CompoundShape).
+A SubShapeID is a compact 32-bit identifier that encodes the full path through a shape hierarchy down to a specific leaf element, such as a triangle in a MeshShape or a child shape within a CompoundShape.
 
 The bits of a `SubShapeID` are allocated from the least-significant end, one level at a time as the hierarchy is traversed. Each level of the hierarchy consumes as many bits as needed to address all of its children. For example:
 
@@ -200,15 +200,15 @@ The bits of a `SubShapeID` are allocated from the least-significant end, one lev
 
 The resulting bit pattern for a triangle in `C` is: `CCCCCCC BB AAA` (least-significant bits first).
 
-A fully empty `SubShapeID` has all bits set to 1 (`0xFFFFFFFF`). You can check for this using [SubShapeID::IsEmpty](@ref SubShapeID::IsEmpty).
+A fully empty `SubShapeID` has all bits set to 1 (`0xFFFFFFFF`). You can check for this using SubShapeID::IsEmpty.
 
 Sub shape IDs are provided whenever collision results are returned. Given a `SubShapeID` and the root shape, you can query various properties of the leaf, e.g.:
 
-* [Shape::GetLeafShape](@ref Shape::GetLeafShape) - Traverses the hierarchy and returns the leaf `Shape` pointer, along with any remainder bits in the ID.
-* [Shape::GetMaterial](@ref Shape::GetMaterial) - Returns the [PhysicsMaterial](@ref PhysicsMaterial) assigned to that sub shape.
-* [Shape::GetSubShapeUserData](@ref Shape::GetSubShapeUserData) - Returns the user data value stored on that sub shape, which can be used to identify the shape in application code.
+* Shape::GetLeafShape - Traverses the hierarchy and returns the leaf `Shape` pointer, along with any remainder bits in the ID.
+* Shape::GetMaterial - Returns the PhysicsMaterial assigned to that sub shape.
+* Shape::GetSubShapeUserData - Returns the user data value stored on that sub shape, which can be used to identify the shape in application code.
 
-A `SubShapeID` becomes invalid when the structure of the shape it refers to changes. For example, removing a child from a `MutableCompoundShape` will invalidate any previously obtained sub shape IDs for that compound. This is particularly relevant when caching sub shape IDs across frames - see the notes in [ContactListener::OnContactPersisted](@ref ContactListener::OnContactPersisted) and [ContactListener::OnContactRemoved](@ref ContactListener::OnContactRemoved).
+A `SubShapeID` becomes invalid when the structure of the shape it refers to changes. For example, removing a child from a `MutableCompoundShape` will invalidate any previously obtained sub shape IDs for that compound. This is particularly relevant when caching sub shape IDs across frames - see the notes in ContactListener::OnContactPersisted and ContactListener::OnContactRemoved.
 
 ### Dynamic Mesh Shapes {#dynamic-mesh-shapes}
 
@@ -222,7 +222,7 @@ Note that you should try to avoid dynamic mesh shapes as they are fairly expensi
 
 ### Creating Shapes {#creating-shapes}
 
-Simple shapes like spheres and boxes can be constructed immediately by simply new-ing them. Other shapes need to be converted into an optimized format in order to be usable in the physics simulation. The uncooked data is usually stored in a [ShapeSettings](@ref ShapeSettings) object and then converted to cooked format by a [Create](@ref ShapeSettings::Create) function that returns a [Result](@ref Result) object that indicates success or failure and provides the cooked object.
+Simple shapes like spheres and boxes can be constructed immediately by simply new-ing them. Other shapes need to be converted into an optimized format in order to be usable in the physics simulation. The uncooked data is usually stored in a ShapeSettings object and then converted to cooked format by a Create function that returns a Result object that indicates success or failure and provides the cooked object.
 
 Creating a convex hull for example looks like:
 
@@ -245,14 +245,14 @@ Creating a convex hull for example looks like:
 			... // Error handling
 	}
 
-Note that after you call Create, the shape is cached and ShapeSettings keeps a reference to your shape (see @ref memory-management). If you call Create again, the same shape will be returned regardless of what changed to the settings object (unless you call [ClearCachedResult](@ref ShapeSettings::ClearCachedResult) to clear the cache).
+Note that after you call Create, the shape is cached and ShapeSettings keeps a reference to your shape (see @ref memory-management). If you call Create again, the same shape will be returned regardless of what changed to the settings object (unless you call ClearCachedResult to clear the cache).
 
 ### Saving Shapes {#saving-shapes}
 
 There are two ways of serializing data:
 
-* The uncooked data can be serialized using the [ObjectStream](@ref ObjectStream) system (either in [binary](@ref ObjectStreamBinaryOut) or in [text](@ref ObjectStreamTextOut) format), data stored in this way is likely to be compatible with future versions of the library (although there is no 100% guarantee of this).
-* The cooked data can be serialized using the [SaveBinaryState](@ref Shape::SaveBinaryState) interface that various objects provide. Data stored in this way is optimized for simulation performance and loading speed but is very likely to change between versions of the library, so this should never be your primary data format. Check for [API changes marked with SBS](APIChanges.md) to see if library versions are compatible. The serialization format also depends on the `JPH_DOUBLE_PRECISION` and `JPH_OBJECT_LAYER_BITS` defines.
+* The uncooked data can be serialized using the ObjectStream system (either in binary or in text format), data stored in this way is likely to be compatible with future versions of the library (although there is no 100% guarantee of this).
+* The cooked data can be serialized using the SaveBinaryState interface that various objects provide. Data stored in this way is optimized for simulation performance and loading speed but is very likely to change between versions of the library, so this should never be your primary data format. Check for [API changes marked with SBS](APIChanges.md) to see if library versions are compatible. The serialization format also depends on the `JPH_DOUBLE_PRECISION` and `JPH_OBJECT_LAYER_BITS` defines.
 
 An example of saving a shape in binary format:
 
@@ -316,7 +316,7 @@ In order to speed up the collision detection system, all convex shapes use a con
 
 ### Center of Mass {#center-of-mass}
 
-__Beware: When a shape is created, it will automatically recenter itself around its center of mass.__ The center of mass can be obtained by calling [Shape::GetCenterOfMass](@ref Shape::GetCenterOfMass) and most functions operate in this Center of Mass (COM) space. Some functions work in the original space the shape was created in, they usually have World Space (WS) or Shape Space (SS) in their name (or documentation).
+__Beware: When a shape is created, it will automatically recenter itself around its center of mass.__ The center of mass can be obtained by calling Shape::GetCenterOfMass and most functions operate in this Center of Mass (COM) space. Some functions work in the original space the shape was created in, they usually have World Space (WS) or Shape Space (SS) in their name (or documentation).
 
 *Figure: Shape Center of Mass*
 
@@ -357,11 +357,11 @@ will return a box of size 2x2x2 centered around the origin, so in order to get i
 	shape_bounds.Translate(translated_box_shape->GetCenterOfMass());
 	JPH_ASSERT(shape_bounds == JPH::AABox(JPH::Vec3(9, -1, -1), JPH::Vec3(11, 1, 1))); // Now we have the box relative to how we created it
 
-Note that when you work with interface of [BroadPhaseQuery](@ref BroadPhaseQuery), [NarrowPhaseQuery](@ref NarrowPhaseQuery) or [TransformedShape](@ref TransformedShape) this transformation is done for you.
+Note that when you work with interface of BroadPhaseQuery, NarrowPhaseQuery or TransformedShape this transformation is done for you.
 
 ### Scaling Shapes {#scaling-shapes}
 
-Shapes can be scaled using the [ScaledShape](@ref ScaledShape) class. You can scale a shape like:
+Shapes can be scaled using the ScaledShape class. You can scale a shape like:
 
 	JPH::RefConst<Shape> my_scaled_shape = new JPH::ScaledShape(my_non_scaled_shape, JPH::Vec3(x_scale, y_scale, z_scale));
 
@@ -391,23 +391,23 @@ If the defined Shape classes are not sufficient, or if your application can make
 * In all cases you will need to specify a sub shape type, use e.g. ```EShapeSubType::User1```
 * If you inherited from ConvexShape you can also specify a convex sub shape type, e.g. ```EShapeSubType::UserConvex1```, in which case you don't need to implement or register the collision detection functions mentioned below.
 * Implement the virtual functions that your selected base class exposes. Some functions could be implemented as a dummy if you don't care about the functionality, e.g. if you don't care about buoyancy then GetSubmergedVolume does not need to be implemented.
-* Create a ```MyShape::sRegister()``` function to register all collision functions, make sure you call this function after calling ```RegisterTypes()```, see [MeshShape::sRegister](@ref MeshShape::sRegister) for an example.
-* Now write collision detection functions to test collision with all other shape types that this shape could collide with and register them with [CollisionDispatch::sRegisterCollideShape](@ref CollisionDispatch::sRegisterCollideShape) and [CollisionDispatch::sRegisterCastShape](@ref CollisionDispatch::sRegisterCastShape). This can be a lot of work, but there are some helper functions that you can use to reduce the work:
- * If you have implemented a collision test for type A vs B then you can register [CollisionDispatch::sReversedCastShape](@ref CollisionDispatch::sReversedCastShape) and [CollisionDispatch::sReversedCollideShape](@ref CollisionDispatch::sReversedCollideShape) for B vs A.
- * If your shape is triangle based, you can forward the testing of a shape vs a single triangle to the [CollideConvexVsTriangles](@ref CollideConvexVsTriangles) and [CastConvexVsTriangles](@ref CastConvexVsTriangles) classes.
- * If your shape contains sub shapes and you have determined that the shape intersects with one of the sub shapes you can forward the sub shape to the collision dispatch again through [CollisionDispatch::sCollideShapeVsShape](@ref CollisionDispatch::sCollideShapeVsShape) and [CollisionDispatch::sCastShapeVsShapeLocalSpace](@ref CollisionDispatch::sCastShapeVsShapeLocalSpace).
+* Create a ```MyShape::sRegister()``` function to register all collision functions, make sure you call this function after calling ```RegisterTypes()```, see MeshShape::sRegister for an example.
+* Now write collision detection functions to test collision with all other shape types that this shape could collide with and register them with CollisionDispatch::sRegisterCollideShape and CollisionDispatch::sRegisterCastShape. This can be a lot of work, but there are some helper functions that you can use to reduce the work:
+ * If you have implemented a collision test for type A vs B then you can register CollisionDispatch::sReversedCastShape and CollisionDispatch::sReversedCollideShape for B vs A.
+ * If your shape is triangle based, you can forward the testing of a shape vs a single triangle to the CollideConvexVsTriangles and CastConvexVsTriangles classes.
+ * If your shape contains sub shapes and you have determined that the shape intersects with one of the sub shapes you can forward the sub shape to the collision dispatch again through CollisionDispatch::sCollideShapeVsShape and CollisionDispatch::sCastShapeVsShapeLocalSpace.
 
 ## Sensors {#sensors}
 
-Sensors are normal rigid bodies that report contacts with other Dynamic or Kinematic bodies through the [ContactListener](@ref ContactListener) interface. Any detected penetrations will however not be resolved. Sensors can be used to implement triggers that detect when an object enters their area.
+Sensors are normal rigid bodies that report contacts with other Dynamic or Kinematic bodies through the ContactListener interface. Any detected penetrations will however not be resolved. Sensors can be used to implement triggers that detect when an object enters their area.
 
-The cheapest sensor has a Static motion type. This type of sensor will only detect active bodies entering their area. As soon as a body goes to sleep, the contact will be lost. Note that you can still move a Static sensor around using [BodyInterface::SetPosition](@ref BodyInterface::SetPosition).
+The cheapest sensor has a Static motion type. This type of sensor will only detect active bodies entering their area. As soon as a body goes to sleep, the contact will be lost. Note that you can still move a Static sensor around using BodyInterface::SetPosition.
 
 When you make a sensor Kinematic or Dynamic and activate it, it will also detect collisions with sleeping bodies, albeit with a higher run-time cost.
 
-To create a sensor, either set [BodyCreationSettings::mIsSensor](@ref BodyCreationSettings::mIsSensor) to true when constructing a body or set it after construction through [Body::SetIsSensor](@ref Body::SetIsSensor). A sensor can only use the discrete motion quality type at this moment.
+To create a sensor, either set BodyCreationSettings::mIsSensor to true when constructing a body or set it after construction through Body::SetIsSensor. A sensor can only use the discrete motion quality type at this moment.
 
-To make sensors detect collisions with static objects, set the [BodyCreationSettings::mCollideKinematicVsNonDynamic](@ref BodyCreationSettings::mCollideKinematicVsNonDynamic) to true or call [Body::SetCollideKinematicVsNonDynamic](@ref Body::SetCollideKinematicVsNonDynamic). Note that it can place a large burden on the collision detection system if you have a large sensor intersect with e.g. a large mesh terrain or a height field as you will get many contact callbacks and these contacts will take up a lot of space in the contact cache. Ensure that your sensor is in an object layer that collides with as few static bodies as possible.
+To make sensors detect collisions with static objects, set the BodyCreationSettings::mCollideKinematicVsNonDynamic to true or call Body::SetCollideKinematicVsNonDynamic. Note that it can place a large burden on the collision detection system if you have a large sensor intersect with e.g. a large mesh terrain or a height field as you will get many contact callbacks and these contacts will take up a lot of space in the contact cache. Ensure that your sensor is in an object layer that collides with as few static bodies as possible.
 
 To temporarily disable a sensor, choose between:
 
@@ -446,13 +446,13 @@ Note that at the time of the callback, multiple threads are operating at the sam
 
 ### Skinning Soft Bodies {#skinning-soft-bodies}
 
-Using the [skinning](@ref SoftBodySharedSettings::Skinned) constraints, a soft body can be (partially) skinned to joints. This can be used e.g. to partially drive cloth with a character animation. The [vertices](@ref SoftBodySharedSettings::Vertex::mPosition) of the soft body need to be placed in the neutral pose of the character and the joints for this pose need to be calculated in model space (relative to these vertices). The inverted matrices of this neutral pose need to be stored as the [inverse bind matrices](@ref SoftBodySharedSettings::InvBind) and the skinning constraints can then be [weighted](@ref SoftBodySharedSettings::SkinWeight) to these joints. SoftBodySharedSettings::CalculateSkinnedConstraintNormals must be called to gather information needed to calculate the face normals at run-time.
+Using the skinning constraints, a soft body can be (partially) skinned to joints. This can be used e.g. to partially drive cloth with a character animation. The vertices of the soft body need to be placed in the neutral pose of the character and the joints for this pose need to be calculated in model space (relative to these vertices). The inverted matrices of this neutral pose need to be stored as the inverse bind matrices and the skinning constraints can then be weighted to these joints. SoftBodySharedSettings::CalculateSkinnedConstraintNormals must be called to gather information needed to calculate the face normals at run-time.
 
 At run-time, you need to provide the animated joints every simulation step through the SoftBodyMotionProperties::SkinVertices call. During simulation, each skinned vertex will calculate its position and this position will be used to limit the movement of its simulated counterpart.
 
 *Figure: A Skinned Constraint*
 
-The adjacent faces of the soft body will be used to calculate the normal of each vertex (shown in red), the vertex is then free to move inside the sphere formed by the skinned vertex position with radius [MaxDistance](@ref SoftBodySharedSettings::Skinned::mMaxDistance) (green sphere). To prevent the vertex from intersecting with the character, it is possible to specify a [BackStopDistance](@ref SoftBodySharedSettings::Skinned::mBackStopDistance) and [BackStopRadius](@ref SoftBodySharedSettings::Skinned::mBackStopRadius), together these form the red sphere. The vertex is not allowed to move inside this sphere.
+The adjacent faces of the soft body will be used to calculate the normal of each vertex (shown in red), the vertex is then free to move inside the sphere formed by the skinned vertex position with radius MaxDistance (green sphere). To prevent the vertex from intersecting with the character, it is possible to specify a BackStopDistance and BackStopRadius, together these form the red sphere. The vertex is not allowed to move inside this sphere.
 
 ### Soft Body Work In Progress {#soft-body-wip}
 
@@ -466,41 +466,41 @@ Soft bodies are currently in development, please note the following:
 
 # Constraints {#constraints}
 
-Bodies can be connected to each other using constraints ([Constraint](@ref Constraint)).
+Bodies can be connected to each other using constraints (Constraint).
 
 The following constraints are available:
 
-* [FixedConstraint](@ref FixedConstraintSettings) - Will attach a body to another without any degrees of freedom.
-* [DistanceConstraint](@ref DistanceConstraintSettings) - Will attach two bodies with a stick (removing 1 degree of freedom).
-* [PointConstraint](@ref PointConstraintSettings) - Will attach two bodies in a single point (removing 3 degrees of freedom)
-* [HingeConstraint](@ref HingeConstraintSettings) - Will attach two bodies through a hinge.
-* [ConeConstraint](@ref ConeConstraintSettings) - Attaches two bodies in a point and will limit the rotation within a cone.
-* [SliderConstraint](@ref SliderConstraintSettings) - Attaches two bodies and allows only movement in a single translation axis (also known as prismatic constraint).
-* [SwingTwistConstraint](@ref SwingTwistConstraintSettings) - Attaches two bodies using a point constraint and a swing-twist constraint which approximates the shoulder joint of a human.
-* [SixDOFConstraint](@ref SixDOFConstraintSettings) - The most configurable joint allows specifying per translation axis and rotation axis what the limits are.
-* [PathConstraint](@ref PathConstraintSettings) - This constraint allows attaching two bodies connected through a Hermite spline path.
-* [GearConstraint](@ref GearConstraintSettings) - This constraint connects to two hinge joints and constrains them to connect two gears.
-* [RackAndPinionConstraint](@ref RackAndPinionConstraintSettings) - This constraint connects a hinge and a slider constraint to connect a rack and pinion.
-* [PulleyConstraint](@ref PulleyConstraintSettings) - This constraint connects two bodies through two fixed points creating something that behaves like two bodies connected through a rope.
-* [VehicleConstraint](@ref VehicleConstraintSettings) - This constraint adds virtual wheels or tracks to a body and allows it to behave as a vehicle.
+* FixedConstraint - Will attach a body to another without any degrees of freedom.
+* DistanceConstraint - Will attach two bodies with a stick (removing 1 degree of freedom).
+* PointConstraint - Will attach two bodies in a single point (removing 3 degrees of freedom)
+* HingeConstraint - Will attach two bodies through a hinge.
+* ConeConstraint - Attaches two bodies in a point and will limit the rotation within a cone.
+* SliderConstraint - Attaches two bodies and allows only movement in a single translation axis (also known as prismatic constraint).
+* SwingTwistConstraint - Attaches two bodies using a point constraint and a swing-twist constraint which approximates the shoulder joint of a human.
+* SixDOFConstraint - The most configurable joint allows specifying per translation axis and rotation axis what the limits are.
+* PathConstraint - This constraint allows attaching two bodies connected through a Hermite spline path.
+* GearConstraint - This constraint connects to two hinge joints and constrains them to connect two gears.
+* RackAndPinionConstraint - This constraint connects a hinge and a slider constraint to connect a rack and pinion.
+* PulleyConstraint - This constraint connects two bodies through two fixed points creating something that behaves like two bodies connected through a rope.
+* VehicleConstraint - This constraint adds virtual wheels or tracks to a body and allows it to behave as a vehicle.
 
-If you want to constrain a dynamic object to the unmovable 'world' you can use [Body::sFixedToWorld](@ref Body::sFixedToWorld) instead of creating a static body.
+If you want to constrain a dynamic object to the unmovable 'world' you can use Body::sFixedToWorld instead of creating a static body.
 
 Bodies do not keep track of the constraints that are connected to them. This means that you're responsible for removing any constraints attached to a body before removing the body from the PhysicsSystem.
 
 Adding and removing constraints can be done from multiple threads, but the constraints themselves do not have any protection against concurrent access. We assume that constraints are owned by some object (e.g. a Ragdoll) and that object ensures that it only modifies its own constraints and contains its own synchronization logic. Constraints can be freely modified except during the physics simulation step.
 
-Contact constraints (when bodies collide) are not handled through the [Constraint](@ref Constraint) class but through the [ContactConstraintManager](@ref ContactConstraintManager) which is considered an internal class.
+Contact constraints (when bodies collide) are not handled through the Constraint class but through the ContactConstraintManager which is considered an internal class.
 
 ## Constraint Motors {#constraint-motors}
 
-Most of the constraints support motors (see [MotorSettings](@ref MotorSettings)) which allow you to apply forces / torques on two constrained bodies to drive them to a relative position / orientation. There are two types of motors:
+Most of the constraints support motors (see MotorSettings) which allow you to apply forces / torques on two constrained bodies to drive them to a relative position / orientation. There are two types of motors:
 * Linear motors: These motors drive the relative position between two bodies. A linear motor would, for example, slide a body along a straight line when you use a slider constraint.
 * Angular motors: These motors drive the relative rotation between two bodies. An example is a hinge constraint. The motor drives the rotation along the hinge axis.
 
 The applied force of a motor is proportional to: stiffness * (target_position - current_position) + damping * (target_velocity - current_velocity).
 
-Motors can have three states (see [EMotorState](@ref EMotorState) or e.g. SliderConstraint::SetMotorState):
+Motors can have three states (see EMotorState or e.g. SliderConstraint::SetMotorState):
 * Off: The motor is not doing any work. In the equation above: stiffness = 0 and damping = 0.
 * Velocity: This type of motor drives the relative velocity between bodies. In the equation above: stiffness = 0 and damping = infinite. For a slider constraint, you would push the bodies towards / away from each other with constant velocity. For a hinge constraint, you would rotate the bodies relative to each other with constant velocity. Set the target velocity through e.g. SliderConstraint::SetTargetVelocity / HingeConstraint::SetTargetAngularVelocity.
 * Position: This type of motor drives the relative position between bodies. In the equation above: target_velocity = 0. For a slider constraint, you can specify the relative distance you want to achieve between the bodies. For a hinge constraint you can specify the relative angle you want to achieve between the bodies. Set the target position through e.g. SliderConstraint::SetTargetPosition / HingeConstraint::SetTargetAngle.
@@ -514,7 +514,7 @@ For an angular motor, the units are Newton Meters. The formula is Torque = Inert
 
 When settings the force or torque limits to [-FLT_MAX, FLT_MAX] a velocity motor will accelerate the bodies to the desired relative velocity in a single time step (if no other forces act on those bodies).
 
-How a Position or PositionAndVelocity motor works can be configured through MotorSettings::mSpringSettings.mMode (see [ESpringMode](@ref ESpringMode)). They can currently work in 3 different ways:
+How a Position or PositionAndVelocity motor works can be configured through MotorSettings::mSpringSettings.mMode (see ESpringMode). They can currently work in 3 different ways:
 
 ### Stiffness and Damping {#stiffness-and-damping}
 
@@ -580,7 +580,7 @@ The following sections describe the collision detection system in more detail.
 
 ## Broad Phase {#broad-phase}
 
-When bodies are added to the PhysicsSystem, they are inserted in the broad phase ([BroadPhaseQuadTree](@ref BroadPhaseQuadTree)). This provides quick coarse collision detection based on the axis aligned bounding box (AABB) of a body.
+When bodies are added to the PhysicsSystem, they are inserted in the broad phase (BroadPhaseQuadTree). This provides quick coarse collision detection based on the axis aligned bounding box (AABB) of a body.
 
 *Figure: To quickly test if two objects overlap you can check if their axis aligned bounding boxes overlap. If they do, a check between the actual shapes is needed to be sure.*
 
@@ -594,19 +594,19 @@ Since we want to access bodies concurrently the broad phase has special behavior
 
 The broad phase is divided in layers (BroadPhaseLayer), each broad phase layer has an AABB quad tree associated with it. A standard setup would be to have at least 2 broad phase layers: One for all static bodies (which is infrequently updated but is expensive to update since it usually contains most bodies) and one for all dynamic bodies (which is updated every simulation step but cheaper to update since it contains fewer objects). In general you should only have a few broad phase layers as there is overhead in querying and maintaining many different broad phase trees.
 
-When doing a query against the broad phase ([BroadPhaseQuery](@ref BroadPhaseQuery)), you generally will get a body ID for intersecting objects. If a collision query takes a long time to process the resulting bodies (e.g. across multiple simulation steps), you can safely keep using the body ID's as specified in the @ref bodies section.
+When doing a query against the broad phase (BroadPhaseQuery), you generally will get a body ID for intersecting objects. If a collision query takes a long time to process the resulting bodies (e.g. across multiple simulation steps), you can safely keep using the body ID's as specified in the @ref bodies section.
 
 ## Narrow Phase {#narrow-phase}
 
-A narrow phase query ([NarrowPhaseQuery](@ref NarrowPhaseQuery)) will first query the broad phase for intersecting bodies and will under the protection of a body lock construct a transformed shape ([TransformedShape](@ref TransformedShape)) object. This object contains the transform, a reference counted shape and a body ID. Since the shape will not be deleted until you destroy the TransformedShape object, it is a consistent snapshot of the collision information of the body. This ensures that the body is only locked for a short time frame and makes it possible to do the bulk of the collision detection work outside the protection of a lock.
+A narrow phase query (NarrowPhaseQuery) will first query the broad phase for intersecting bodies and will under the protection of a body lock construct a transformed shape (TransformedShape) object. This object contains the transform, a reference counted shape and a body ID. Since the shape will not be deleted until you destroy the TransformedShape object, it is a consistent snapshot of the collision information of the body. This ensures that the body is only locked for a short time frame and makes it possible to do the bulk of the collision detection work outside the protection of a lock.
 
-For very long running jobs (e.g. navigation mesh creation) it is possible to query all transformed shapes in an area and then do the processing work using a long running thread without requiring additional locks (see [NarrowPhaseQuery::CollectTransformedShapes](@ref NarrowPhaseQuery::CollectTransformedShapes)).
+For very long running jobs (e.g. navigation mesh creation) it is possible to query all transformed shapes in an area and then do the processing work using a long running thread without requiring additional locks (see NarrowPhaseQuery::CollectTransformedShapes).
 
-The narrow phase queries are all handled through the [GJK](@ref GJKClosestPoint) and [EPA](@ref EPAPenetrationDepth) algorithms.
+The narrow phase queries are all handled through the GJK and EPA algorithms.
 
 ## Collision Filtering {#collision-filtering}
 
-Each Body is in an [ObjectLayer](@ref ObjectLayer). If two object layers don't collide, the bodies inside those layers cannot collide. You can define object layers in any way you like, it could be a simple number from 0 to N or it could be a bitmask. Jolt supports 16 or 32 bit ObjectLayers through the JPH_OBJECT_LAYER_BITS define and you're free to define as many as you like as they don't incur any overhead in the system.
+Each Body is in an ObjectLayer. If two object layers don't collide, the bodies inside those layers cannot collide. You can define object layers in any way you like, it could be a simple number from 0 to N or it could be a bitmask. Jolt supports 16 or 32 bit ObjectLayers through the JPH_OBJECT_LAYER_BITS define and you're free to define as many as you like as they don't incur any overhead in the system.
 
 When constructing the PhysicsSystem you need to provide a number of filtering interfaces:
 * BroadPhaseLayerInterface: This class defines a mapping from ObjectLayer to BroadPhaseLayer through the BroadPhaseLayerInterface::GetBroadPhaseLayer function. Each Body can only be in 1 BroadPhaseLayer so an ObjectLayer maps to 1 BroadphaseLayer. In general there will be multiple ObjectLayers mapping to the same BroadPhaseLayer (because each broad phase layer comes at a cost). If there are multiple object layers in a single broad phase layer, they are stored in the same tree. When a query visits the tree it will visit all objects whose AABB overlaps with the query and only when the overlap is detected, the actual object layer will be checked. This means that you should carefully design which object layers end up in which broad phase layer, balancing the requirement of having few broad phase layers with the number of needless objects that are visited because multiple object layers share the same broad phase layer. You can define JPH_TRACK_BROADPHASE_STATS to let Jolt print out some statistics about the query patterns your application is using. In general it is wise to start with only 2 broad phase layers as listed in the \ref broad-phase section.
@@ -617,7 +617,7 @@ As an example we will use a simple enum as ObjectLayer:
 * NON_MOVING - Layer for all static objects.
 * MOVING - Layer for all regular dynamic bodies.
 * DEBRIS - Layer for all debris dynamic bodies, we want to test these only against the static geometry because we want to save some simulation cost.
-* BULLET - Layer for high detail collision bodies that we co-locate with regular dynamic bodies. These are bodies that are not used for simulation but are moved to follow the dynamic bodies and provide more precise geometry for ray tests to simulate shooting bullets. See [Level of Detail](@ref level-of-detail) for more information.
+* BULLET - Layer for high detail collision bodies that we co-locate with regular dynamic bodies. These are bodies that are not used for simulation but are moved to follow the dynamic bodies and provide more precise geometry for ray tests to simulate shooting bullets. See Level of Detail for more information.
 * WEAPON - This is a query layer so we don't create any bodies with this layer but we use it when doing ray cast querying for our weapon system.
 
 We define the following object layers to collide:
@@ -651,12 +651,12 @@ Now that we know about the basics, we list the order in which the collision dete
 
 *Figure: Collision engine flow.*
 
-* Broadphase layer: At this stage, the object layer is tested against the broad phase trees that are relevant by checking the [ObjectVsBroadPhaseLayerFilter](@ref ObjectVsBroadPhaseLayerFilter).
-* Object layer: Once the broad phase layer test succeeds, we will test object layers vs object layers through [ObjectLayerPairFilter](@ref ObjectLayerPairFilter) (used for simulation) and [ObjectLayerFilter](@ref ObjectLayerFilter) (used for collision queries). The default implementation of ObjectLayerFilter is DefaultObjectLayerFilter and uses ObjectLayerPairFilter so the behavior is consistent between simulation and collision queries.
-* [GroupFilter](@ref GroupFilter): Used only during simulation and runs after bounding boxes have found to be overlapping. Allows you fine tune collision e.g. by discarding collisions between bodies connected by a constraint. See e.g. [GroupFilterTable](@ref GroupFilterTable) which implements filtering for bodies within a ragdoll.
-* [BodyFilter](@ref BodyFilter): This filter is used instead of the group filter if you do collision queries like CastRay.
-* Shape filter: This filter is used both during queries ([ShapeFilter](@ref ShapeFilter)) and simulation ([SimShapeFilter](@ref SimShapeFilter)) and can be used to filter out individual shapes of a compound. To set the shape filter for the simulation use PhysicsSystem::SetSimShapeFilter.
-* [ContactListener](@ref ContactListener): During simulation, after all collision detection work has been performed you can still choose to discard a contact point. This is a very expensive way of rejecting collisions as most of the work is already done.
+* Broadphase layer: At this stage, the object layer is tested against the broad phase trees that are relevant by checking the ObjectVsBroadPhaseLayerFilter.
+* Object layer: Once the broad phase layer test succeeds, we will test object layers vs object layers through ObjectLayerPairFilter (used for simulation) and ObjectLayerFilter (used for collision queries). The default implementation of ObjectLayerFilter is DefaultObjectLayerFilter and uses ObjectLayerPairFilter so the behavior is consistent between simulation and collision queries.
+* GroupFilter: Used only during simulation and runs after bounding boxes have found to be overlapping. Allows you fine tune collision e.g. by discarding collisions between bodies connected by a constraint. See e.g. GroupFilterTable which implements filtering for bodies within a ragdoll.
+* BodyFilter: This filter is used instead of the group filter if you do collision queries like CastRay.
+* Shape filter: This filter is used both during queries (ShapeFilter) and simulation (SimShapeFilter) and can be used to filter out individual shapes of a compound. To set the shape filter for the simulation use PhysicsSystem::SetSimShapeFilter.
+* ContactListener: During simulation, after all collision detection work has been performed you can still choose to discard a contact point. This is a very expensive way of rejecting collisions as most of the work is already done.
 
 To avoid work, try to filter out collisions as early as possible.
 
@@ -672,7 +672,7 @@ You can use Shape::GetUserData to determine if a shape is a high or a low detail
 
 ## Continuous Collision Detection {#continuous-collision-detection}
 
-Each body has a motion quality setting ([EMotionQuality](@ref EMotionQuality)). By default the motion quality is [Discrete](@ref EMotionQuality::Discrete). This means that at the beginning of each simulation step we will perform collision detection and if no collision is found, the body is free to move according to its velocity. This usually works fine for big or slow moving objects. Fast and small objects can easily 'tunnel' through thin objects because they can completely move through them in a single time step. For these objects there is the motion quality [LinearCast](@ref EMotionQuality::LinearCast). Objects that have this motion quality setting will do the same collision detection at the beginning of the simulation step, but once their new position is known, they will do an additional CastShape to check for any collisions that may have been missed. If this is the case, the object is placed back to where the collision occurred and will remain there until the next time step. This is called 'time stealing' and has the disadvantage that an object may appear to move much slower for a single time step and then speed up again. The alternative, back stepping the entire simulation, is computationally heavy so was not implemented.
+Each body has a motion quality setting (EMotionQuality). By default the motion quality is Discrete. This means that at the beginning of each simulation step we will perform collision detection and if no collision is found, the body is free to move according to its velocity. This usually works fine for big or slow moving objects. Fast and small objects can easily 'tunnel' through thin objects because they can completely move through them in a single time step. For these objects there is the motion quality LinearCast. Objects that have this motion quality setting will do the same collision detection at the beginning of the simulation step, but once their new position is known, they will do an additional CastShape to check for any collisions that may have been missed. If this is the case, the object is placed back to where the collision occurred and will remain there until the next time step. This is called 'time stealing' and has the disadvantage that an object may appear to move much slower for a single time step and then speed up again. The alternative, back stepping the entire simulation, is computationally heavy so was not implemented.
 
 *Figure: With the Discrete motion quality the blue object tunnels through the green object in a single time step. With motion quality LinearCast it doesn't.*
 
@@ -704,7 +704,7 @@ You can also use this functionality for your custom collision tests by making us
 
 # Character Controllers {#character-controllers}
 
-The [Character](@ref Character) and [CharacterVirtual](@ref CharacterVirtual) classes can be used to create a character controller. These are usually used to represent the player as a simple capsule or tall box and perform collision detection while the character navigates through the world.
+The Character and CharacterVirtual classes can be used to create a character controller. These are usually used to represent the player as a simple capsule or tall box and perform collision detection while the character navigates through the world.
 
 The Character class is the simplest controller and is essentially a rigid body that has been configured to only allow translation (and no rotation so it stays upright). It is simulated together with the other rigid bodies so it properly reacts to them. Because it is simulated, it is usually not the best solution for a player as the player usually requires a lot of behavior that is non-physical. This character controller is cheap so it is recommended for e.g. simple AI characters. After every PhysicsSystem::Update call you must call Character::PostSimulation to update the ground contacts.
 
@@ -732,7 +732,7 @@ To get started take a look at the [Character](https://github.com/jrouwe/JoltPhys
 
 # The Simulation Step {#the-simulation-step}
 
-The simulation step [PhysicsSystem::Update](@ref PhysicsSystem::Update) uses jobs ([JobSystem](@ref JobSystem)) to perform the needed work. This allows spreading the workload across multiple CPU's. We use a Sequential Impulse solver with warm starting as described in [Modeling and Solving Constraints - Erin Catto](https://box2d.org/files/ErinCatto_ModelingAndSolvingConstraints_GDC2009.pdf)
+The simulation step PhysicsSystem::Update uses jobs (JobSystem) to perform the needed work. This allows spreading the workload across multiple CPU's. We use a Sequential Impulse solver with warm starting as described in [Modeling and Solving Constraints - Erin Catto](https://box2d.org/files/ErinCatto_ModelingAndSolvingConstraints_GDC2009.pdf)
 
 Each physics step can be divided into multiple collision steps. So if you run the simulation at 60 Hz with 2 collision steps we run:
 
@@ -745,7 +745,7 @@ In general, the system is stable when running at 60 Hz with 1 collision step.
 
 # Conventions and Limits {#conventions-and-limits}
 
-Jolt Physics uses a right handed coordinate system with Y-up. It is easy to use another axis as up axis by changing the gravity vector using [PhysicsSystem::SetGravity](@ref PhysicsSystem::SetGravity). Some shapes like the [HeightFieldShape](@ref HeightFieldShapeSettings) will need an additional [RotatedTranslatedShape](@ref RotatedTranslatedShapeSettings) to rotate it to the new up axis and vehicles ([VehicleConstraint](@ref VehicleConstraintSettings)) and characters ([CharacterBaseSettings](@ref CharacterBaseSettings)) will need their new up-axis specified too.
+Jolt Physics uses a right handed coordinate system with Y-up. It is easy to use another axis as up axis by changing the gravity vector using PhysicsSystem::SetGravity. Some shapes like the HeightFieldShape will need an additional RotatedTranslatedShape to rotate it to the new up axis and vehicles (VehicleConstraint) and characters (CharacterBaseSettings) will need their new up-axis specified too.
 
 We use column-major vectors and matrices, this means that to transform a point you need to multiply it on the right hand side: TransformedPoint = Matrix * Point.
 
@@ -790,7 +790,7 @@ The consequence of this approach is that objects may need to be moved between Ph
 
 The physics simulation is deterministic provided that:
 
-* The APIs that modify the simulation are called in exactly the same order. For example, bodies and constraints need to be added/removed/modified in exactly the same order so that the state at the beginning of a simulation step is exactly the same for both simulations ([exceptions](@ref sloppy-determinism)).
+* The APIs that modify the simulation are called in exactly the same order. For example, bodies and constraints need to be added/removed/modified in exactly the same order so that the state at the beginning of a simulation step is exactly the same for both simulations (exceptions).
 * The same binary code is used to run the simulation. For example, when you run the simulation on Windows it doesn't matter if you have an AMD or Intel processor.
 
 If you want cross platform determinism then please turn on the CROSS_PLATFORM_DETERMINISTIC option in CMake. This will make the library approximately 8% slower but the simulation will be deterministic regardless of:
@@ -829,21 +829,21 @@ It is quite difficult to verify cross platform determinism, so this feature is l
 
 The most important things to look out for in your own application:
 
-* Compile your application mode in Precise mode (clang: -ffp-model=precise, MSVC: /fp:precise)
-* Turn off floating point contract operations (clang: -ffp-contract=off)
+* Compile your application mode in Precise mode (clang: floating-point model `precise`; MSVC: precise floating-point mode)
+* Turn off floating point contract operations (clang: floating-point contraction `off`)
 * Make sure the FPU state is consistent across platforms / threads. Check the floating point rounding behavior (should be nearest). Check that the denormals are zero (DAZ) and flush to zero (FTZ) flags are set consistently.
-* Do not use the standard trigonometry functions (`sin`, `cos` etc.) as they have different implementations on different platforms, use Jolt's functions ([Sin](@ref Sin), [Cos](@ref Cos) etc.).
-* Do not use `std::sort` as it has a different implementation on different platforms, use [QuickSort](@ref QuickSort) instead.
-* Do not use `std::push_heap` and `std::pop_heap` as it has a different implementation on different platforms when elements are equal, use [BinaryHeapPush](@ref BinaryHeapPush)/[BinaryHeapPop](@ref BinaryHeapPop) instead.
-* Do not use `std::hash` as it is also platform dependent, use [Hash](@ref Hash) instead.
+* Do not use the standard trigonometry functions (`sin`, `cos` etc.) as they have different implementations on different platforms, use Jolt's functions (Sin, Cos etc.).
+* Do not use `std::sort` as it has a different implementation on different platforms, use QuickSort instead.
+* Do not use `std::push_heap` and `std::pop_heap` as it has a different implementation on different platforms when elements are equal, use BinaryHeapPush/BinaryHeapPop instead.
+* Do not use `std::hash` as it is also platform dependent, use Hash instead.
 
-When running the Samples Application you can press ESC, Physics Settings and check the 'Check Determinism' checkbox. Before every simulation step we will record the state using the [StateRecorder](@ref StateRecorder) interface, rewind the simulation and do the step again to validate that the simulation runs deterministically. Some of the tests (e.g. the MultiThreaded) test will explicitly disable the check because they randomly add/remove bodies from different threads. This violates the rule that the API calls must be done in the same order so will not result in a deterministic simulation.
+When running the Samples Application you can press ESC, Physics Settings and check the 'Check Determinism' checkbox. Before every simulation step we will record the state using the StateRecorder interface, rewind the simulation and do the step again to validate that the simulation runs deterministically. Some of the tests (e.g. the MultiThreaded) test will explicitly disable the check because they randomly add/remove bodies from different threads. This violates the rule that the API calls must be done in the same order so will not result in a deterministic simulation.
 
 # Rolling Back a Simulation {#rolling-back-a-simulation}
 
-When synchronizing two simulations via a network, it is possible that a change that needed to be applied at frame N is received at frame N + M. This will require rolling back the simulation to the state of frame N and repeating the simulation with the new inputs. This can be implemented by saving the physics state using [SaveState](@ref PhysicsSystem::SaveState) at every frame. To roll back, call [RestoreState](@ref PhysicsSystem::RestoreState) with the state at frame N. SaveState only records the state that the physics engine modifies during its update step (positions, velocities etc.), so if you change anything else you need to restore this yourself. E.g. if you did a [SetFriction](@ref Body::SetFriction) on frame N + 2 then, when rewinding, you need to restore the friction to what is was on frame N and update it again on frame N + 2 when you replay. If you start adding/removing objects (e.g. bodies or constraints) during these frames, the RestoreState function will not work. If you added a body on frame N + 1, you'll need to remove it when rewinding and then add it back on frame N + 1 again (with the proper initial position/velocity etc. because it won't be contained in the snapshot at frame N). The [SaveState](@ref PhysicsSystem::SaveState) function comes with a StateRecorderFilter interface that you can use to selectively save state. E.g. [ShouldSaveBody](@ref StateRecorderFilter::ShouldSaveBody) could simply return false for all static or inactive bodies which can be used to limit the size of the snapshot.
+When synchronizing two simulations via a network, it is possible that a change that needed to be applied at frame N is received at frame N + M. This will require rolling back the simulation to the state of frame N and repeating the simulation with the new inputs. This can be implemented by saving the physics state using SaveState at every frame. To roll back, call RestoreState with the state at frame N. SaveState only records the state that the physics engine modifies during its update step (positions, velocities etc.), so if you change anything else you need to restore this yourself. E.g. if you did a SetFriction on frame N + 2 then, when rewinding, you need to restore the friction to what is was on frame N and update it again on frame N + 2 when you replay. If you start adding/removing objects (e.g. bodies or constraints) during these frames, the RestoreState function will not work. If you added a body on frame N + 1, you'll need to remove it when rewinding and then add it back on frame N + 1 again (with the proper initial position/velocity etc. because it won't be contained in the snapshot at frame N). The SaveState function comes with a StateRecorderFilter interface that you can use to selectively save state. E.g. ShouldSaveBody could simply return false for all static or inactive bodies which can be used to limit the size of the snapshot.
 
-If you wish to share saved state between server and client, you need to ensure that all APIs that modify the state of the world are called in the exact same order. So if the client creates physics objects for player 1 then 2 and the server creates the objects for 2 then 1 you already have a problem (the body IDs will be different, which will render the save state snapshots incompatible). When rolling back a simulation, you'll also need to ensure that the BodyIDs are kept the same, so you need to remove/add the body from/to the physics system instead of destroy/re-create them or you need to create bodies with the same ID on both sides using [BodyInterface::CreateBodyWithID](@ref BodyInterface::CreateBodyWithID).
+If you wish to share saved state between server and client, you need to ensure that all APIs that modify the state of the world are called in the exact same order. So if the client creates physics objects for player 1 then 2 and the server creates the objects for 2 then 1 you already have a problem (the body IDs will be different, which will render the save state snapshots incompatible). When rolling back a simulation, you'll also need to ensure that the BodyIDs are kept the same, so you need to remove/add the body from/to the physics system instead of destroy/re-create them or you need to create bodies with the same ID on both sides using BodyInterface::CreateBodyWithID.
 
 # Being Sloppy While Still Being Deterministic {#sloppy-determinism}
 
@@ -897,7 +897,7 @@ Jolt uses reference counting for a number of its classes (everything that inheri
 * SkeletalAnimation
 * SkeletonMapper
 
-Reference counting objects start with a reference count of 0. If you want to keep ownership of the object, you need to call [object->AddRef()](@ref RefTarget::AddRef), this will increment the reference count. If you want to release ownership you call [object->Release()](@ref RefTarget::Release), this will decrement the reference count and if the reference count reaches 0 the object will be destroyed. If, after newing, you pass a reference counted object on to another object (e.g. a ShapeSettings to a CompoundShapeSettings or a Shape to a Body) then that other object will take a reference. In that case it is not needed take a reference yourself beforehand so you can skip the calls to ```AddRef/Release```. Note that it is also possible to do ```XXX *x = new XXX``` followed by ```delete x``` for a reference counted object if no one ever took a reference. The safest way of working with reference counting objects is to use the Ref or RefConst classes, these automatically manage the reference count for you when assigning a new value or on destruction:
+Reference counting objects start with a reference count of 0. If you want to keep ownership of the object, you need to call object->AddRef(), this will increment the reference count. If you want to release ownership you call object->Release(), this will decrement the reference count and if the reference count reaches 0 the object will be destroyed. If, after newing, you pass a reference counted object on to another object (e.g. a ShapeSettings to a CompoundShapeSettings or a Shape to a Body) then that other object will take a reference. In that case it is not needed take a reference yourself beforehand so you can skip the calls to ```AddRef/Release```. Note that it is also possible to do ```XXX *x = new XXX``` followed by ```delete x``` for a reference counted object if no one ever took a reference. The safest way of working with reference counting objects is to use the Ref or RefConst classes, these automatically manage the reference count for you when assigning a new value or on destruction:
 
 ```
 // Calls 'AddRef' to keep a reference the shape
@@ -909,7 +909,7 @@ shape = nullptr;
 
 The Body class is a special case, it is destroyed through BodyInterface::DestroyBody (which internally destroys the Body).
 
-Jolt also supports routing all of its internal allocations through a custom allocation function. See: [Allocate](@ref Allocate), [Reallocate](@ref Reallocate), [Free](@ref Free), [AlignedAllocate](@ref AlignedAllocate) and [AlignedFree](@ref AlignedFree).
+Jolt also supports routing all of its internal allocations through a custom allocation function. See: Allocate, Reallocate, Free, AlignedAllocate and AlignedFree.
 
 # The Simulation Step in Detail {#the-simulation-step-in-detail}
 
@@ -929,7 +929,7 @@ This job will simply swap the new tree with the old tree. The old tree will be d
 
 ## Step Listeners {#step-listeners-update}
 
-You can register one or more step listeners (See [PhysicsSystem::AddStepListener](@ref PhysicsSystem::AddStepListener)). This job will call [PhysicsStepListener::OnStep](@ref PhysicsStepListener::OnStep) for every listener. This can be used to do work that needs to be done at the beginning of each step, e.g. set velocities on ragdoll bodies.
+You can register one or more step listeners (See PhysicsSystem::AddStepListener). This job will call PhysicsStepListener::OnStep for every listener. This can be used to do work that needs to be done at the beginning of each step, e.g. set velocities on ragdoll bodies.
 
 ## Apply Gravity {#apply-gravity-update}
 
@@ -958,9 +958,9 @@ This job will do broad and narrow phase checks. Initially a number of jobs are s
 
 Note that this job cannot start until apply gravity is done because the velocity needs to be known for elastic collisions to be calculated properly.
 
-The contact points between the two bodies will be determined by the [GJK](@ref GJKClosestPoint) and [EPA](@ref EPAPenetrationDepth) algorithms. For each contact point we will calculate the face that belongs to that contact point. The faces of both bodies are clipped against each other ([ManifoldBetweenTwoFaces](@ref ManifoldBetweenTwoFaces)) so that we have a polygon (or point / line) that represents the contact between the two bodies (contact manifold).
+The contact points between the two bodies will be determined by the GJK and EPA algorithms. For each contact point we will calculate the face that belongs to that contact point. The faces of both bodies are clipped against each other (ManifoldBetweenTwoFaces) so that we have a polygon (or point / line) that represents the contact between the two bodies (contact manifold).
 
-Multiple contact manifolds with similar normals are merged together (PhysicsSystem::ProcessBodyPair::ReductionCollideShapeCollector). After this the contact constraints are created in the [ContactConstraintManager](@ref ContactConstraintManager) and their Jacobians / effective masses calculated.
+Multiple contact manifolds with similar normals are merged together (PhysicsSystem::ProcessBodyPair::ReductionCollideShapeCollector). After this the contact constraints are created in the ContactConstraintManager and their Jacobians / effective masses calculated.
 
 Contacting bodies are also linked together to form islands. This is the same operation as described in the @ref build-islands-from-constraints section.
 
@@ -972,7 +972,7 @@ This job will go through all non-contact constraints and prepare them for execut
 
 ## Finalize Islands {#finalize-islands}
 
-This job will finalize the building of the simulation islands. Each island contains bodies that interact with each other through a contact point or through a constraint. These islands will be simulated separately in different jobs later. The finalization of the islands is an O(N) operation where N is the amount of active bodies (see [IslandBuilder::Finalize](@ref IslandBuilder::Finalize)).
+This job will finalize the building of the simulation islands. Each island contains bodies that interact with each other through a contact point or through a constraint. These islands will be simulated separately in different jobs later. The finalization of the islands is an O(N) operation where N is the amount of active bodies (see IslandBuilder::Finalize).
 
 ## Set Body Island Idx {#set-body-island-idx}
 
@@ -982,7 +982,7 @@ This job does some housekeeping work that can be executed concurrent to the solv
 
 ## Solve Velocity Constraints {#solve-velocity-constraints}
 
-A number of these jobs will run in parallel. Each job takes the next unprocessed island and will run the iterative constraint solver for that island. It will first apply the impulses applied from the previous simulation step (which are stored in the contact cache) to warm start the solver. It will then repeatedly iterate over all contact and non-contact constraints until either the applied impulses are too small or a max iteration count is reached ([PhysicsSettings::mNumVelocitySteps](@ref PhysicsSettings::mNumVelocitySteps)). The result will be that the new velocities are known for all active bodies. The applied impulses are stored in the contact cache for the next step.
+A number of these jobs will run in parallel. Each job takes the next unprocessed island and will run the iterative constraint solver for that island. It will first apply the impulses applied from the previous simulation step (which are stored in the contact cache) to warm start the solver. It will then repeatedly iterate over all contact and non-contact constraints until either the applied impulses are too small or a max iteration count is reached (PhysicsSettings::mNumVelocitySteps). The result will be that the new velocities are known for all active bodies. The applied impulses are stored in the contact cache for the next step.
 
 When an island consists of more than LargeIslandSplitter::cLargeIslandTreshold contacts plus constraints it is considered a large island. In order to not do all work on a single thread, this island will be split up by the LargeIslandSplitter. This follows an algorithm described in High-Performance Physical Simulations on Next-Generation Architecture with Many Cores by Chen et al. This is basically a greedy algorithm that tries to group contacts and constraints into groups where no contact or constraint affects the same body. Within a group, the order of execution does not matter since every memory location is only read/written once, so we can parallelize the update. At the end of each group, we need to synchronize the CPU cores before starting on the next group. When the number of groups becomes too large, a final group is created that contains all other contacts and constraints and these are solved on a single thread. The groups are processed PhysicsSettings::mNumVelocitySteps times so the end result is almost the same as an island that was not split up (only the evaluation order changes in a consistent way).
 
@@ -994,7 +994,7 @@ This job prepares the CCD buffers.
 
 This job will integrate the velocity and update the position. It will clamp the velocity to the max velocity.
 
-Depending on the motion quality ([EMotionQuality](@ref EMotionQuality)) of the body, it will schedule a body for continuous collision detection (CCD) if its movement is bigger than some threshold based on the [inner radius](@ref Shape::GetInnerRadius)) of the shape.
+Depending on the motion quality (EMotionQuality) of the body, it will schedule a body for continuous collision detection (CCD) if its movement is bigger than some threshold based on the inner radius) of the shape.
 
 ## Post Integrate {#post-integrate}
 
@@ -1013,11 +1013,11 @@ This job will take the collision results from the previous job and update positi
 This job will:
 
 * Swap the read/write contact cache and prepare the contact cache for the next step.
-* It will detect all contacts that existed previous step and do not exist anymore to fire callbacks for them through the [ContactListener](@ref ContactListener) interface.
+* It will detect all contacts that existed previous step and do not exist anymore to fire callbacks for them through the ContactListener interface.
 
 ## Solve Position Constraints, Update Bodies Broad Phase {#solve-position-constraints}
 
-A number of these jobs will run in parallel. Each job takes the next unprocessed island and run the position based constraint solver. This fixes numerical drift that may have caused constrained bodies to separate (remember that the constraints are solved in the velocity domain, so errors get introduced when doing a linear integration step). It will run until either the applied position corrections are too small or until the max amount of iterations is reached ([PhysicsSettings::mNumPositionSteps](@ref PhysicsSettings::mNumPositionSteps)). Here there is also support for large islands, the island splits that were calculated in the Solve Velocity Constraints job are reused to solve partial islands in the same way as before.
+A number of these jobs will run in parallel. Each job takes the next unprocessed island and run the position based constraint solver. This fixes numerical drift that may have caused constrained bodies to separate (remember that the constraints are solved in the velocity domain, so errors get introduced when doing a linear integration step). It will run until either the applied position corrections are too small or until the max amount of iterations is reached (PhysicsSettings::mNumPositionSteps). Here there is also support for large islands, the island splits that were calculated in the Solve Velocity Constraints job are reused to solve partial islands in the same way as before.
 
 It will also notify the broad phase of the new body positions / AABBs.
 

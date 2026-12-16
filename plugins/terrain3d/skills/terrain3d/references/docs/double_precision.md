@@ -17,11 +17,9 @@ Building both Terrain3D and Godot with double precision 64-bit floats allows hig
 
 To get Terrain3D and Godot working with double precision floats, you must:
 
-1. [Build Godot from source](https://docs.godotengine.org/en/latest/engine_details/development/compiling/index.html) with `scons precision=double` along with your other parameters like target, platform, etc.
-2. Generate custom godot-cpp bindings using this new executable. This will generate a JSON file you will use in the next step.
-	- `godot --dump-extension-api`, which gives you an extension_api.json
-	- `scons custom_api_file=path_to/extension_api.json`
-3. [Build Terrain3D from source](https://terrain3d.readthedocs.io/en/stable/docs/building_from_source.html) (which includes godot-cpp) using `scons precision=double custom_api_file=path_to/extension_api.json`
+1. [Build Godot from source](https://docs.godotengine.org/en/latest/engine_details/development/compiling/index.html) with double precision enabled, along with your other parameters like target, platform, etc.
+2. Generate custom godot-cpp bindings using this new executable: have it dump its extension API to a JSON file, then build godot-cpp against that file.
+3. [Build Terrain3D from source](https://terrain3d.readthedocs.io/en/stable/docs/building_from_source.html) (which includes godot-cpp) with double precision and the same custom API file.
 
 After that, you can run the double version of Godot with the double version of Terrain3D.
 

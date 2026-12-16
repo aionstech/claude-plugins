@@ -7,11 +7,7 @@ The help pages are older than the code in places. Names below come from the 1.80
 ## Install
 
 Either:
-- **Package Manager** (the README recommends it when building on a Mac): *Add package from git URL*
-  ```
-  https://github.com/effekseer/EffekseerForUnity_Release.git?path=Assets/Effekseer#1808
-  ```
-  The `#1808` tag pins 1.80.8; drop it for the latest.
+- **Package Manager** (the README recommends it when building on a Mac): add the package by its git address, https://github.com/effekseer/EffekseerForUnity_Release.git?path=Assets/Effekseer#1808 , where the 1808 tag pins 1.80.8.
 - or import `Effekseer.unitypackage` from https://effekseer.github.io/en/download.html .
 
 Samples: `Example/EfkBasic` and `Example/EfkTimeline` in the package.

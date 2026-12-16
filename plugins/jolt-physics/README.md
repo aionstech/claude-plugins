@@ -4,14 +4,9 @@
 
 Gives Claude working knowledge of the Jolt Physics library (https://github.com/jrouwe/JoltPhysics, version 5.7.0, December 2026).
 
-## Install
+## Getting it
 
-In Claude Code:
-
-```
-/plugin marketplace add aionstech/claude-plugins
-/plugin install aions-jolt-physics@aions-plugins
-```
+Add it from Claude's plugin directory. It is also listed in the AIONS plugin marketplace, described on the repository's main page: https://github.com/aionstech/claude-plugins
 
 ## What it does
 

@@ -10,7 +10,7 @@ description: >
   "Effekseer effect is too small, invisible or missing textures", or asks how an Effekseer node,
   parameter or renderer works.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   effekseer-version: "1.80.8 (Effekseer 1.8 series)"
 ---
 

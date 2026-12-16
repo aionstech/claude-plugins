@@ -37,12 +37,7 @@ Users have reported errors like this:
 
 `"libterrain.macos.debug" cannot be opened because the developer cannot be verified. macOS cannot verify that this app is free from malware.`
 
-Running the following commands within the downloaded and unzipped directory appears to resolve the issue.
-
-```
-$ xattr -dr com.apple.quarantine addons/terrain_3d/bin/libterrain.macos.debug.framework/libterrain.macos.debug
-$ xattr -dr com.apple.quarantine addons/terrain_3d/bin/libterrain.macos.release.framework/libterrain.macos.release
-```
+Removing the macOS quarantine attribute from the two framework libraries in `addons/terrain_3d/bin/` (debug and release) appears to resolve the issue. Apple documents how to open software from an unidentified developer: https://support.apple.com/guide/mac-help/open-a-mac-app-from-an-unknown-developer-mh40616/mac
 
 You can also [read comments and workarounds](https://github.com/TokisanGames/Terrain3D/issues/227)
 from other users. 
@@ -58,11 +53,7 @@ As of Terrain3D 0.9.1 and Godot 4.2, iOS is reported to work with the following 
 * Enable `Project Settings/Rendering/Textures/VRAM Compression/Import ETC2 ASTC`.
 * Set `Project Settings/Application/Config/Icon` to a valid image file (new Godot 4 projects already have one).
 * The Terrain3D release includes iOS builds, however they aren't signed and may not work.
-* If needed, build the iOS library and make sure the binaries are placed where identified in `terrain.gdextension`:
-```
-     scons platform=ios target=template_debug
-     scons platform=ios target=template_release
-```
+* If needed, build the iOS library from source (debug and release templates, see https://terrain3d.readthedocs.io/en/stable/docs/building_from_source.html) and make sure the binaries are placed where identified in `terrain.gdextension`.
 
 * Select `Project/Export`, Add the iOS export preset and configure with `App Store Team ID` and `Bundle Identifier`, then export.
 

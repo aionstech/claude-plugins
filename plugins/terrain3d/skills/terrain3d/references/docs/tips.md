@@ -148,7 +148,7 @@ RenderingServer.material_get_param(terrain.get_material().get_material_rid(), "_
 Here we get the resource ID of a material on a mesh. We assign the RID of the generated heightmap to texture slot in that material.
 
 ```gdscript
-var mat: RID = $MeshInstance3D.mesh.surface_get_material(0).get_rid()
+var mat: RID = get_node("MeshInstance3D").mesh.surface_get_material(0).get_rid()
 RenderingServer.material_set_param(mat, "texture_albedo", terrain.get_data().get_height_maps_rid())
 ```
 

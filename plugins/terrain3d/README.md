@@ -4,14 +4,9 @@
 
 Gives Claude working knowledge of Terrain3D (https://github.com/TokisanGames/Terrain3D, version 1.1.0, for Godot 4.5 and later).
 
-## Install
+## Getting it
 
-In Claude Code:
-
-```
-/plugin marketplace add aionstech/claude-plugins
-/plugin install aions-terrain3d@aions-plugins
-```
+Add it from Claude's plugin directory. It is also listed in the AIONS plugin marketplace, described on the repository's main page: https://github.com/aionstech/claude-plugins
 
 ## What it does
 

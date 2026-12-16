@@ -4,14 +4,9 @@
 
 Gives Claude working knowledge of Effekseer (https://github.com/effekseer/Effekseer, version 1.80), the open-source particle effect editor, and its official runtimes for Unity, Godot 4, Unreal Engine and C++.
 
-## Install
+## Getting it
 
-In Claude Code:
-
-```
-/plugin marketplace add aionstech/claude-plugins
-/plugin install aions-effekseer@aions-plugins
-```
+Add it from Claude's plugin directory. It is also listed in the AIONS plugin marketplace, described on the repository's main page: https://github.com/aionstech/claude-plugins
 
 ## What it does
 

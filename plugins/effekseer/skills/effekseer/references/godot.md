@@ -2,7 +2,7 @@
 
 Official plugin: https://github.com/effekseer/EffekseerForGodot4 (MIT). Help: https://effekseer.github.io/Help_Godot/v4/ . It is a GDExtension (`addons/effekseer/effekseer.gdextension`, `compatibility_minimum = 4.2`), so it needs **Godot 4.2 or later**. For Godot 3 use https://github.com/effekseer/EffekseerForGodot3 .
 
-Prebuilt for Windows (x86_32, x86_64, arm64), macOS (x86_64, arm64), Linux (x86_32, x86_64), Android (armv7, arm64, x86_32, x86_64), iOS (arm64 and simulator) and Web (wasm32, with and without threads). Other targets need a source build (`python3 Dev/Cpp/build.py platform=...` with SCons).
+Prebuilt for Windows (x86_32, x86_64, arm64), macOS (x86_64, arm64), Linux (x86_32, x86_64), Android (armv7, arm64, x86_32, x86_64), iOS (arm64 and simulator) and Web (wasm32, with and without threads). Other targets need a source build, described in the repository README.
 
 ## Install
 
@@ -38,7 +38,7 @@ Same properties and methods, with `target_position` as a Vector2, plus:
 extends Node3D
 
 @export var hit_effect: EffekseerEffect
-@onready var aura: EffekseerEmitter3D = $Aura
+@onready var aura: EffekseerEmitter3D = get_node("Aura")
 
 func _ready() -> void:
     aura.finished.connect(func(): print("aura done"))

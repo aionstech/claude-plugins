@@ -144,20 +144,7 @@ Terrain3D has debug logs for everything, which it can dump to the [console](#usi
 
 Set `Terrain3D.debug_level` to `Info` or `Debug` and you'll get copious activity logs that will help troubleshoot problems.
 
-You can also enable debugging from the command line by running Godot with `--terrain3d-debug=<LEVEL>` where `<LEVEL>` is one of `ERROR`, `INFO`, `DEBUG`, `EXTREME`. Extreme dumps everything including repetitive messages such as those that appear on camera movement.
-
-To run the demo from the command line with debugging, open a terminal, and change to the project folder (where `project.godot` is):
-
-Adjust the file paths to your system. The console executable is not needed since you're already running these commands in a terminal window.
-
-```
-# To run the demo with debug messages
-cd /c/gd/Terrain3D/project
-/c/gd/bin/Godot_v4.1.3-stable_win64.exe --terrain3d-debug=DEBUG
-
-# To run the editor with debug messages
-/c/gd/bin/Godot_v4.1.3-stable_win64.exe -e --terrain3d-debug=DEBUG
-```
+You can also enable debugging when starting Godot from a terminal, with the `terrain3d-debug` command-line option set to one of `ERROR`, `INFO`, `DEBUG`, `EXTREME`. Extreme dumps everything including repetitive messages such as those that appear on camera movement. Start Godot from the project folder (where `project.godot` is) to run the demo, or add Godot's editor option to open the editor.
 
 When asking for help on anything you can't solve yourself, you'll need to provide a full log from your console or file system. As long as Godot doesn't crash, it saves the log files on your drive. In Godot select, `Editor, Open Editor Data/Settings Menu`. On windows this opens `%appdata%\Godot` (e.g. `C:\Users\%username%\AppData\Roaming\Godot`). Look under `app_userdata\<your_project_name>\logs`. Otherwise, you can copy and paste messages from the console window above.
 

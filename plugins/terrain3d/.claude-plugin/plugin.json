@@ -1,7 +1,7 @@
 {
   "name": "aions-terrain3d",
   "displayName": "Terrain3D helper by AIONS (unofficial)",
-  "version": "0.1.6",
+  "version": "0.1.7",
   "description": "Unofficial helper for Terrain3D (TokisanGames/Terrain3D 1.1), the editable terrain for Godot 4: regions, sculpting and painting, heightmap import, height queries, collision, foliage and performance. Not affiliated with Terrain3D or its authors.",
   "author": {
     "name": "AIONS",

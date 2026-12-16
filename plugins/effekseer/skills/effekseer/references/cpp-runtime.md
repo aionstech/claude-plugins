@@ -4,13 +4,13 @@ The runtime is in https://github.com/effekseer/Effekseer (MIT; the DirectX rende
 
 ## Build
 
-Effekseer for C++ ships as source (`EffekseerForCppXXX.zip` on the releases page, or the repo). Build it with CMake:
+Effekseer for C++ ships as source (the EffekseerForCpp zip on the releases page, or the repository) and is built with CMake. Follow the official guide for the exact steps: https://github.com/effekseer/Effekseer/blob/master/docs/Help_Cpp/18x/Guide_Cpp_En.md
 
-- **Windows:** run `build_msvc.bat`, pick the preset for your Visual Studio version and architecture (x86 for Win32), and answer the *runtime library DLL* question to match your project: `y` for /MD or /MDd, `n` for /MT or /MTd. A mismatch gives link errors. Presets marked *with Vulkan* are only for Vulkan.
-- **macOS:** `build_macOS.sh` (Xcode generator, Metal through LLGI).
-- **Other:** plain CMake. Useful options: `BUILD_GL` (on), `BUILD_VULKAN` (off), `BUILD_EXAMPLES` (on), `NETWORK_ENABLED` (on). Install with `cmake --build . --target install`, and set `-DCMAKE_DEBUG_POSTFIX=d` to get `Effekseerd.lib` style debug libraries as the scripts do.
+- **Windows:** the release includes a build script for Visual Studio. Pick the preset that matches your Visual Studio version and architecture (x86 for Win32), and choose the runtime library to match your project: the DLL runtime for /MD or /MDd, the static one for /MT or /MTd. A mismatch gives link errors. Presets marked *with Vulkan* are only for Vulkan.
+- **macOS:** the release includes an Xcode build script (Metal through LLGI).
+- **Other:** plain CMake. Useful options: `BUILD_GL` (on), `BUILD_VULKAN` (off), `BUILD_EXAMPLES` (on), `NETWORK_ENABLED` (on). The official scripts set a debug postfix of `d`, which gives `Effekseerd.lib` style debug libraries.
 
-The install folder has `include/` and `lib/`. Link `Effekseer` + `EffekseerRendererCommon` + the renderer you use (`EffekseerRendererDX11`, `EffekseerRendererDX12`, `EffekseerRendererGL`, …), with the `d` versions in Debug.
+The build output has `include/` and `lib/` folders. Link `Effekseer` + `EffekseerRendererCommon` + the renderer you use (`EffekseerRendererDX11`, `EffekseerRendererDX12`, `EffekseerRendererGL`, …), with the `d` versions in Debug.
 
 ## Setup (DirectX 11)
 
