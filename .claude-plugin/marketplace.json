@@ -5,8 +5,8 @@
     "url": "https://github.com/aionstech"
   },
   "metadata": {
-    "description": "Claude plugins for game developers from AIONS: unofficial helpers for Jolt Physics and Terrain3D.",
-    "version": "1.0.0"
+    "description": "Claude plugins for game developers from AIONS: unofficial helpers for Jolt Physics, Terrain3D and Effekseer.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
@@ -38,6 +38,22 @@
         "godot",
         "terrain",
         "terrain3d",
+        "game-development"
+      ]
+    },
+    {
+      "name": "effekseer",
+      "source": "./plugins/effekseer",
+      "description": "Unofficial helper for Effekseer, the open-source particle effect editor: nodes, triggers, dynamic parameters, export, and playing effects in Unity, Godot 4, Unreal Engine and C++.",
+      "version": "0.1.0",
+      "author": {
+        "name": "AIONS"
+      },
+      "license": "MIT",
+      "keywords": [
+        "effekseer",
+        "particles",
+        "vfx",
         "game-development"
       ]
     }
