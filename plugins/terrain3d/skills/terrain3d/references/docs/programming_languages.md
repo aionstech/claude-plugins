@@ -185,7 +185,7 @@ Node *terrain = get_node<Node>("Terrain3D");
 :::{tab-item} GDScript
 ```gdscript
 if node is Terrain3D:
-    pass
+    print("Found a Terrain3D node")
 ```
 :::
 

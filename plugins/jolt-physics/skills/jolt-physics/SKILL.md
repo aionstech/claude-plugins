@@ -7,7 +7,7 @@ description: >
   "Jolt is not colliding", "Jolt crashes on startup", "build Jolt as a DLL", "Jolt in Godot",
   "Jolt determinism", or asks how a Jolt class, shape, constraint or the simulation step works.
 metadata:
-  version: "0.1.4"
+  version: "0.1.5"
   jolt-version: "5.7.0 (master, 2026-12-14)"
 ---
 
@@ -49,7 +49,7 @@ Every program follows this order. Most "crashes on first call" reports are a mis
 - **Shapes are reference counted** (`Ref<Shape>` / `RefConst<Shape>`). `ShapeSettings::Create()` returns a `ShapeResult`; check `HasError()` before calling `Get()`.
 - **Mesh shapes are for static geometry.** A kinematic or dynamic mesh must never touch another mesh or height field (that collision is ignored, with an assert in debug builds), and a dynamic mesh needs its mass and inertia supplied (`EOverrideMassProperties::MassAndInertiaProvided`). For moving objects use convex shapes, `ConvexHullShape`, or compounds of them. `Shape::MustBeStatic()` reports this.
 - **Static bodies never move.** For moved platforms use `EMotionType::Kinematic` and `MoveKinematic`.
-- **Sleeping:** a body with no velocity goes to sleep. Setting a position or velocity through `BodyInterface` with `EActivation::Activate` wakes it. `BodyInterface::AddForce` with `EActivation::DontActivate` is dropped on a sleeping body; pass `EActivation::Activate`.
+- **Sleeping:** a body with no velocity goes to sleep. Setting a position or velocity through `BodyInterface` with `EActivation::Activate` wakes it. `BodyInterface::AddForce` with `EActivation::DontActivate` is dropped on a sleeping body; use `EActivation::Activate` instead.
 - **Fast small objects tunnel** unless they use `EMotionQuality::LinearCast` (continuous collision detection).
 
 ## Vehicles
