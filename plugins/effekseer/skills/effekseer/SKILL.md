@@ -10,7 +10,7 @@ description: >
   "Effekseer effect is too small, invisible or missing textures", or asks how an Effekseer node,
   parameter or renderer works.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
   effekseer-version: "1.80.8 (Effekseer 1.8 series)"
 ---
 
@@ -42,7 +42,7 @@ These notes match Effekseer **1.80.8** (released 31 October 2026). Official help
 | `.efkmat` | Material made in the Material Editor (node-based shader). |
 | `.efkmodel` | Model, converted by the editor from FBX, MQO, glTF/GLB, OBJ, geo or bgeo. |
 | `.efkcurve` | Curve converted from FBX, used by NURBS-curve movement. |
-| `.png`, `.wav` | Textures and sounds, referenced by relative path. |
+| Textures and sounds | Ordinary image files and WAV sounds, referenced by relative path. |
 
 Textures and effects shipped with Effekseer's samples are CC0.
 

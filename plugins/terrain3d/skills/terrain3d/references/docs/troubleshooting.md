@@ -13,7 +13,6 @@ You can also watch the [tutorial videos](tutorial_videos.md) which show proper i
 * [Using the Console](#using-the-console)
 * [Debug Logs](#debug-logs)
 
-
 ## Installation
 
 ### Unable to load addon script from path
@@ -34,11 +33,9 @@ Ensure the plugin is [installed properly](installation.md) and enabled in the pr
 
 Then, click the Terrain3D node in the Scene panel to activate the tools and asset dock.
 
-
 ### The editor tools panel is there, but the buttons are blank or missing
 
 Restart Godot twice before using it. Review the [installation instructions](installation.md).
-
 
 ### Start up is very slow
 
@@ -60,7 +57,6 @@ The new texture doesn't match the format or size of the existing ones. [Texture 
 
 If adding textures to the demo, the format is PNG marked HQ so it converts to BPTC, which you can read about on the link above.
 
-
 ### The terrain is all black
 
 Check with the default shader by disabling any override shader you have created.
@@ -70,7 +66,6 @@ Otherwise, this is usually incompatibilities with textures or texture arrays.
 We have seen this when using the Compatibility Renderer in older versions where texture import settings need to be set to VRAM Uncompressed. In 4.4, the Compatibility Renderer hasn't had this problem.
 
 We've seen it running on mobile and switching to another phone works. This might be caused by poor support in the phone driver or Godot for textures in the format you're using, texture arrays in general, or texture arrays of the size we are using (1024). We've seen all three. It will take experimentation on your end, or updated drivers from the manufacturer or better support from Godot to fix it.
-
 
 ### The terrain is checkered
 
@@ -97,18 +92,15 @@ Terrain3D will continue to clear the textures on `_ready()` after compiling the 
 
 If you're using multiple cameras, or viewports, you need to tell Terrain3D which camera you want to use with `Terrain3D.set_camera()`. You can update it every frame if you like.
 
-
 ### Textures flicker
 
 This is caused by temporal effects: FSR, TAA, and motion blur shaders. The Terrain3D mesh is constantly moving, which causes Godot to unnecessarily generate motion vectors for the terrain.
 
 To fix the flickering, disable the effects above, or use Godot 4.5+ and Terrain3D v1.0.2+, v1.1.0+, or source built against the godot-cpp 4.5 branch or higher.
 
-
 ### Intersecting meshes flicker
 
 When another mesh intersects with Terrain3D far away from the camera, such as in the case of water on a beach, the two meshes can flicker as the renderer can't decide which mesh should be displayed in front. This is called Z-fighting. You can greatly reduce it by increasing `Camera3D.near` to 0.25. You can also set it for the editor camera in the main viewport by adjusting `View/Settings/View Z-Near`.
-
 
 ### Segments of the terrain disappear on camera movement
 
@@ -140,20 +132,11 @@ Make sure you have both the debug and release binaries on your system, or have b
 
 As a gamedev, you should always be running with the console or terminal window open. This means you ran `Godot_v4.*_console.exe` or ran Godot in a terminal window.
 
-```{image} images/console_exec.png
-:target: ../_images/console_exec.png
-```
-
 This is what it looks like this when you have the console open. 
-
-```{image} images/console_window.png
-:target: ../_images/console_window.png
-```
 
 Godot, Terrain3D, and every other addon gives you additional information here, and when things don't work properly, these messages often tell you exactly why.
 
 Godot also has an `Output` panel at the bottom of the screen, but it is slow, will skip messages if it's busy, and not all messages appear there.
-
 
 ## Debug Logs
 

@@ -11,7 +11,6 @@ Terrain3D supports up to 32 texture sets using albedo, height, normal, and rough
 * [Where to Get Textures](#where-to-get-textures)
 * [Frequently Asked Questions](#faq)
 
-
 ## Texture Format Requirements
 
 ### Texture Packing
@@ -28,7 +27,6 @@ Terrain3D is designed for texture sets that are channel-packed as follows:
 The terrain can work without height, normal, AO, or roughness textures, but then you won't have height blending, roughness, or other features. This may be fine for a low-poly or stylized terrain, but a realistic terrain should use all of the textures you have available.
 
 Textures can be channel packed using the `Pack Textures...` option in the Terrain3D menu at the top of the viewport (recommended), or with professional texture authoring tools. [Gimp](https://www.gimp.org/), Photoshop, or [Krita](https://krita.org/) are possible, but working with alpha channels or baking AO can be challenging.
-
 
 ### Texture Sizes
 
@@ -66,7 +64,6 @@ You can create DDS files by:
 
 You can create KTX files with [Khronos' KTX tools](https://github.com/KhronosGroup/KTX-Software/releases).
 
-
 ## Texture Content
 
 ### Seamless Textures
@@ -84,10 +81,6 @@ Normal maps come in two formats: DirectX with -Y, and OpenGL with +Y. Both forma
 DirectX can be converted to OpenGL and vice versa by inverting the green channel in a photo editing app, or in our texture packing tool.
 
 They can often be identified visually by whether bumps appear to stick out (OpenGL) or appear pushed in (DirectX). The sphere and pyramid on the left in the image below are the clearest examples. 
-
-```{image} images/tex_normalmap.png
-:target: ../_images/tex_normalmap.png
-```
 
 Natural textures like rock or grass can be very difficult to tell. However if you get assets made for a certain engine like Unreal or Unity, you can generally assume their format and convert as needed. On occasion artists get it wrong though, so if the lighting looks off on your texture, try inverting the normal map.
 
@@ -112,7 +105,6 @@ Some "roughness" textures are actually smoothness or gloss textures. You can con
 
 You can tell which is which just by looking at distinctive textures and thinking about the material. If it's glass it should be glossy, so on a roughness texture values will be near 0 and the texture will appear mostly black. If it's dry rock or dirt, it should be mostly white, which is near 1 roughness. A smoothness texture would show the opposite.
 
-
 ### Ambient Occlusion
 
 Our built in texture packing tool allows you to easily combine AO texture maps into your normal texture set using a clever technique. We expect the normals on your normal map to be normalized (typical), which means the magnitude of the normal vector can be scaled by the AO value.
@@ -121,14 +113,9 @@ AO maps are not required for any texture. You can even mix and match AO or no AO
 
 If you wish to apply AO to your textures manually or in another tool, ensure your normal map is normalized, then bake in AO with: `unpacked_normal_vector * (sqrt(ao) * 0.5 + 0.5)`.
 
-
 ## Channel Pack Textures in Terrain3D
 
 We recommend you use our built in tool to pack textures.
-
-```{image} images/terrain3d_menu.png
-:target: ../_images/terrain3d_menu.png
-```
 
 1. At the top of your viewport, click the `Terrain3D` menu, then `Pack Textures`.
 2. Select your textures for albedo and height.
@@ -143,7 +130,6 @@ We recommend you use our built in tool to pack textures.
 	* `Mipmaps Generate: On`
 
 Make sure to reimport both files. Double click each file in the filesystem and ensure the inspector reveals the expected format and size. All of the files you put in your texture list must match.
-
 
 ## Channel Pack Textures with Gimp
 
@@ -169,17 +155,9 @@ Also recommended is to export directly into your Godot project folder. Then drag
 * Optionally, change the `Mipmap Options` `Filter`, such as to Mitchell if you get reflection artifacts in your normal+roughness texture.
 * Insert into Godot and you're done.
 
-```{image} images/io_gimp_dds_export.png
-:target: ../_images/io_gimp_dds_export.png
-```
-
 ### Exporting As PNG
 * Change `automatic pixel format` to `8bpc RGBA`. 
 * In Godot you must go to the Import tab and select: `Mode: VRAM Compressed`, `Normal Map: Disabled`, `Mipmaps Generate: On`, then click `Reimport`.
-
-```{image} images/io_gimp_png_export.png
-:target: ../_images/io_gimp_png_export.png
-```
 
 ## Where to Get Textures
 
@@ -191,7 +169,6 @@ You can make textures in dedicated texture software, such as those below. There 
 * [Material Maker](https://www.materialmaker.org/) - Free, open source material maker made in Godot
 * [ArmorLab](https://armorpaint.org/) - Free & open source texture creator
 * Substance Designer - Commercial, "industry standard" texture maker
-
 
 ### Download Textures
 

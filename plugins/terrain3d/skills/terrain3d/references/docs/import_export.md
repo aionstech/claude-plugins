@@ -11,7 +11,6 @@ Currently importing and exporting is possible via code or our import tool. We wi
 * [Exporting Data](#exporting-data)
 * [Exporting GLTF](#exporting-gltf)
 
-
 ## Supported Formats
 
 Terrain3D has three map types you can import or export: [Height](../api/class_terrain3dregion.rst#class-terrain3dregion-property-height-map), [Control](../api/class_terrain3dregion.rst#class-terrain3dregion-property-control-map), and [Color](../api/class_terrain3dregion.rst#class-terrain3dregion-property-color-map).
@@ -27,12 +26,11 @@ Godot can write these file formats:
 * `res`: Godot binary resource file with `ResourceSaver::FLAG_COMPRESS` enabled. The format contained inside is defined in our API linked at the top of this section for each map type.
 * `tres`: Godot text resource file. Not recommended.
 
-
 ### Height Map Recommendations
 
 Use `exr` or `r16/raw` for import / export.
 
-* `exr`: Values should be real heights, not normalized (0.0 - 1.0). RGB, not greyscale. 16 or 32-bit float, no transparency. Older versions of Photoshop can use [exr-io](https://www.exr-io.com/).
+* `exr`: Values should be real heights, not normalized (0.0 - 1.0). RGB, not greyscale. 16 or 32-bit float, no transparency. Older versions of Photoshop can use the exr-io plugin.
 * `r16`: Values are normalized to 0 - 65,535 (maximum 16-bit unsigned int value). Can be read/written by Krita. Min/max heights and image dimensions are not stored in the file, so you must keep track of them elsewhere, such as in the filename.
 * `raw`: This is not a format specification! It just means the file contains a dump of values. But what format are the values? They could be 8, 16, or 32-bit, signed or unsigned ints or floats, little or big endian byte order (aka Windows or macOS, Intel or Arm/Motorola). In order to read this file you need to know all of these, *and* the dimensions. `Photoshop Raw` only supports 8/16/32-bit float, little or big endian. **Terrain3D interprets a .raw extension as r16**, as does Unity, Unreal Engine, and various commercial software.
 
@@ -46,23 +44,17 @@ Other notes:
 
 Our control maps use a [proprietary format](controlmap_format.md). We currently only import our own format. Use `exr` to export and reimport only from this tool. This is only for transferring the data to another Terrain3D data file.
 
-
 ### Color Map Recommendations
 
 * Any regular color format is fine. 
 * `png` or `webp` are recommended as they are lossless, unlike `jpg`.
 * The alpha channel is interpretted as a [roughness modifier](../api/class_terrain3ddata.rst#class-terrain3ddata-property-color-maps) for wetness. So if you wish to edit the color map in an external program, you may need to disable or separate the alpha channel first.
 
-
 ## Importing Data
 
 1. Open `addons/terrain_3d/tools/importer.tscn`.
 
 2. Click Importer in the scene tree.
-
-```{image} images/io_importer.png
-:target: ../_images/io_importer.png
-```
 
 3. If you're importing a large file, you need to adjust `Terrain3D / Regions / Region Size`. You only get [1024 regions (32x32)](introduction.md#regions) so you need a region size greater than `image width / 32`. E.g., importing 10k x 10k means 10,000/32 = 312.5, so a minimum region size of 512 is required.
 
@@ -86,13 +78,7 @@ Our control maps use a [proprietary format](controlmap_format.md). We currently 
 
 9. When you are happy with the import, scroll down in the inspector until you see `Terrain3D / Data Directory`. Specify an empty directory and save.
 
-
-```{image} images/io_data_directory.png
-:target: ../_images/io_data_directory.png
-```
-
 You can now load this directory into Terrain3D in any of your scenes. You can also load an existing data directory in the importer, then import more data into it and save it again.
-
 
 ## Exporting Data
 
@@ -102,15 +88,7 @@ You can now load this directory into Terrain3D in any of your scenes. You can al
 
 3. Scroll the inspector down to `Terrain3D / Data Directory`, and load the directory you wish to export from.
 
-```{image} images/io_data_directory.png
-:target: ../_images/io_data_directory.png
-```
-
 4. Scroll the inspector to `Export File`.
-
-```{image} images/io_exporter.png
-:target: ../_images/io_exporter.png
-```
 
 5. Select the type of map you wish to extract: Height (32-bit floats), Color (rgba), Control (proprietary).
 

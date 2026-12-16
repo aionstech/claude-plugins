@@ -9,7 +9,6 @@ Terrain3D provides two types of instancing systems that can be used to render no
 
 See [Procedural Placement](#procedural-placement) for a comparision between these two methods. The rest of this page is dedicated to learning how to use the instancer for manual and code placement.
 
-
 **Table of Contents**
 * [How To Use The Instancer](#how-to-use-the-instancer)
 * [Limitations](#limitations)
@@ -17,7 +16,6 @@ See [Procedural Placement](#procedural-placement) for a comparision between thes
 * [Wind and Player Interaction](#wind-and-player-interaction)
 * [Procedural Placement](#procedural-placement)
 * [Importing From Other Tools](#importing-from-other-tools)
-
 
 ## How To Use The Instancer
 
@@ -33,17 +31,9 @@ Use the icons to en/disable, edit, or clear an asset, or use these mouse buttons
 
 You can only remove entries from the end of the list. You can edit any of them, change the ID to the end, and then remove it.
 
-```{image} images/mesh_asset_dock.png
-:target: ../_images/mesh_asset_dock.png
-```
-
 ### 2. Set Up A Mesh Asset
 
 Click the large plus button to add a new mesh asset. This will `Edit` the asset and display its settings in the inspector.
-
-```{image} images/mesh_asset_inspector.png
-:target: ../_images/mesh_asset_inspector.png
-```
 
 Each mesh asset can be a generated texture card or a scene file (.tscn, .scn, .glb, .fbx). 
 
@@ -61,10 +51,6 @@ Click the desired mesh in the Asset Dock. This should also enable the foliage to
 
 ### 4. Adjust Placement Options
 
-```{image} images/instancer_options.png
-:target: ../_images/instancer_options.png
-```
-
 The instancer has many options for adjusting the height, scale, rotation, and color shifts while painting. There are options for fixed adjustments and random variances. For instance, using fixed_scale to increase all instances by 200%, and using random_scale to vary each by +/- 20%.
 
 The paintable height offset on the tool settings bar is cummulative with the mesh asset height offset in the inspector. This allows you to specify the default on the asset, and override it while painting.
@@ -72,7 +58,6 @@ The paintable height offset on the tool settings bar is cummulative with the mes
 Most of the options should be self explanatory.
 
 Adjusting the vertex color requires that `vertex_color_use_as_albedo` is enabled in your material. The hue shift applies to the specified vertex color, which should have some saturation to see any effect. e.g. Hue shift on white will not be visible. Hue shift on red will be.
-
 
 ### 4. Paint On The Ground
 
@@ -100,13 +85,11 @@ A MultiMesh renders all instances in one draw call and does not cull individual 
 
 We mitigate this by generating multiple MultiMeshes. Each region is divided into 32x32m cells so that these MultiMeshes can be culled by frustum or occlusion. We expose visibility ranges in each mesh asset settings so they can be culled by distance as well.
 
-
 ### No Collision
 
 Multimeshes are generated and rendered on the GPU. The physics engine is on the CPU, and doesn't know anything about the placed instances. For now use this only for instances where collision is unnecessary like grass.
 
 In the future, instance collision will be generated using the collision shapes stored in your scene file. See [PR 699](https://github.com/TokisanGames/Terrain3D/pull/699).
-
 
 ### No Scene Transforms
 
@@ -115,7 +98,6 @@ Currently, the instancer uses the first Mesh resource it finds in the scene file
 If you've built and imported your object with a non-zero transform, and have used the position, rotation, or scale in the scene file to fix your placement, then your instanced objects are going to have strange transforms. e.g. Your tree might be laying flat or be extremely large or small.
 
 Fix your object in blender by setting the origin point in the center or the bottom of the mesh. Move the mesh origin to (0, 0, 0). Ensure the scale is appropriate to real world units. Apply your transforms, so you have neutral transforms: position (0,0,0), rotation (0,0,0), scale (1,1,1). Be cognizant of your export and import settings. In the past, exporting via Blender FBX and importing into Godot produced a scene file where the mesh was scaled 0.01 and the parent node was scaled to 100 (or the opposite?). We use GLB/GLTF and don't have this issue. Ideally the object in Blender and all nodes in your scene file in Godot have neutral transforms, and your mesh vertex positions are scaled to real world coordinates.
-
 
 ### No VRAM Overrun Protection
 
@@ -128,7 +110,6 @@ Godot currently has no protection against filling up your VRAM. You could do so 
 Meshes are often created with multiple Levels of Detail (LODs). These are separate meshes, usually combined in the same file, which are the same mesh at higher and lower vertex counts. They usually use the same material. Often assets have as the last LOD, a single quad mesh with a flat 2D billboard texture with a picture of the mesh.
 
 There is a quirk of the LOD numbering convention to keep in mind. LOD0 is the one closest to the camera and the highest detail. LOD4 is farther away, and lower detail. Confusingly, people might refer to LOD0 as higher than LOD4, even though 4 is greater than 0. When refering to a "higher" LOD, does this mean higher detail (LOD0) or higher LOD ID (LOD4)? We prefer using the terms near/far or first/last and avoid the terms higher/lower or greater/lesser.
-
 
 ### Automatic LOD Generation
 
@@ -146,10 +127,6 @@ Your scene file can contain artist created LODs and we will use up to 10. Though
 
 The recommended tree structure looks like this. Have the MeshInstance3Ds use LOD# suffixes, and be siblings on the same level somewhere below the root node:
 
-```{image} images/mesh_asset_lod_setup.png
-:target: ../_images/mesh_asset_lod_setup.png
-```
-
 Our system scans the provided scene file for _reasonable_ LOD structures.
 
 1. It will first search for meshes that match `*LOD?`. e.g. `MyMeshInstanceLOD0`, `MyMeshInstanceLOD1`. If found, it will sort by the last digit and use the first 10.
@@ -159,11 +136,6 @@ Our system scans the provided scene file for _reasonable_ LOD structures.
 After linking your scene file, you can specify the visible distance range for each LOD or use the defaults, spacing every 32m.
 
 Instances are drawn using a 32x32m grid of MMIs, so LODs are switched a grid cell at a time, not per instance. If your LODs are fairly similar, pop-in shouldn't be terrible unlike the extreme example shown below.
-
-```{image} images/mesh_asset_lods.jpg
-:target: ../_images/mesh_asset_lods.jpg
-```
-
 
 ### Shadow Performance
 
@@ -179,16 +151,7 @@ Impostors are only usable if you have more than one LOD mesh. However Godot auto
 
 You can see both settings applied in the picture below. Compare with the original. The meshes are 3m above the ground so we can clearly see the shadows. `last_shadow_lod = 1`, disabling shadows for LOD2 (green) and LOD3 (blue). And `shadow_impostor = 1`, making the LOD0 sphere use the LOD1 cube shadow. 
 
-```{image} images/mesh_asset_shadow_lods.jpg
-:target: ../_images/mesh_asset_shadow_lods.jpg
-```
-
 Original: 
-
-```{image} images/mesh_asset_lods.jpg
-:target: ../_images/mesh_asset_lods.jpg
-```
-
 
 ----------------------------------
 
@@ -216,7 +179,6 @@ One thing you must consider is if it makes sense to use the MultiMesh based inst
 * No data stored, so the number of instances in memory can be significantly less. For very large or procedural worlds this is much more efficient when loading and running.
 
 Perhaps it makes sense to use both, such as particles for grass, and instances for rocks, bushes and trees. You'll need to test and determine which methods will help you achieve your goal best.
-
 
 ## Importing From Other Tools
 

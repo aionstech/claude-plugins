@@ -8,7 +8,6 @@ Like The Witcher 3, this system uses a geometry clipmap, where the mesh componen
 
 We provide a system where one can allocate regions for sculpting and texturing and only pay the VRAM and storage costs for only the areas used. Think of a world that takes up 16k x 16k, but has multiple small islands. Rather than pay for 16k, our system requires only allocates memory for the regions that contain the islands. The space in between can be flat, hidden, or have collision-less shader generated noise.
 
-
 ### Reference Material
 * Mike J. Savage: [Geometry clipmaps: simple terrain rendering with level of detail](https://mikejsavage.co.uk/blog/geometry-clipmaps.html). Earlier versions of Terrain3D used Mike's implementation. Blog and repository code released under the MIT license, clarified per email communication with Mike. 
 
@@ -18,10 +17,6 @@ We provide a system where one can allocate regions for sculpting and texturing a
 
 ## Architecture
 Here is a diagram showing what the classes do and how they communicate.
-
-```{image} images/sa_uml.png
-:target: ../_images/sa_uml.png
-```
 
 ## Architectural Design Principles
 

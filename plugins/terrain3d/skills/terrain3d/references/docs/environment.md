@@ -7,7 +7,6 @@
 * [Foliage Assets](#foliage-assets)
 * [Foliage Material](#foliage-material)
 
-
 ## Introduction
 
 No matter how good of assets you have, your landscape will not look good without a proper rendering environment.
@@ -24,11 +23,9 @@ To get an attractive environment you need the following, **in order of priority*
 4. A good foliage shader (below). The default is inadequate.
 5. Suitable `WorldEnvironment` settings to balance and polish your look.
 
-
 ## Lighting
 
 Lighting is the most important. To be able to adjust your world accurately, you need to ensure the photons hitting your eyes are accurate. If your view of the world is off, your interpretation of it will be off.
-
 
 ### Room Lighting
 
@@ -41,9 +38,6 @@ What a movie studio aims for is the best possible experience on reference hardwa
 You don't have to match this level of expense or effort. But you should look at your office and monitors, and fix the worst issues so that you can work in an environment closer to how gamers will consume your product.
 
 It's going to be very difficult to produce an attractive game if your screen looks like the left:
-```{image} images/monitor_calibration.jpg
-:target: images/monitor_calibration.jpg
-```
 
 **Tips:**
 
@@ -59,7 +53,6 @@ It's going to be very difficult to produce an attractive game if your screen loo
 	* Lenovo laptop monitors have been very good in recent years (through 2024 at least).
 * Calibrate your monitor.
 
-
 ### Monitor Calibration
 
 The easy way is to buy a device to calibrate your monitor like something from Calibrite or Datacolor.
@@ -74,7 +67,6 @@ However you can do it manually, and with practice you'll get better at it and tr
 * Color is the hardest. You must find neutral white, which is comprised of equal parts of red, blue, and green as your screen displays them, not what is fed from your video card. Look at white on the reference image or the background of a web browser. Is it too blue? Probably. Most factory shipped monitors and TVs are. Is it too red? Is it too green? Adjust, look away, look, adjust. Make it too red, too blue, too green, just right.
 * Over many years of color and photography work, you will stop accepting what your brain interprets you're seeing (a white wall) and will perceive the raw input from your eyes (a slightly yellow-grey wall, dark grey in the shadows, a subtle orange tint around the incandescent light, and a soft blue tint from the window).
 
-
 ### Game Environment
 
 In your virtual world, the most important aspects are your sky shader, directional light, and camera. The sky shader illuminates the world with reflective light, giving your world a base exposure. The directional light gives your world three-dimensional form through light and shadow. The camera is the eye that perceives the virtual light rays.
@@ -84,7 +76,6 @@ We won't discuss Global Illumination here. There aren't any good world GI soluti
 You should familiarize yourself with the Godot docs on [WorldEnvironment](https://docs.godotengine.org/en/stable/classes/class_worldenvironment.html), [Environment](https://docs.godotengine.org/en/stable/classes/class_environment.html), [DirectionalLight3D](https://docs.godotengine.org/en/stable/classes/class_directionallight3d.html), [Camera3D](https://docs.godotengine.org/en/stable/classes/class_camera3d.html), and [CameraAttributes](https://docs.godotengine.org/en/stable/classes/class_cameraattributes.html) and the Practical and Physical child classes. There are many options that need to be tweaked for a good looking setup, which you can learn over time.
 
 For now though start with the sky. The built in procedural skies in Godot 4 are sub par. Use either an HDRI, a custom sky shader, or Sky3D.
-
 
 #### HDRIs
 
@@ -99,11 +90,9 @@ Once you have the file, resize it according to how much VRAM you want to consume
 
 Place it in `WorldEnvironment/Environment/Sky/PanoramaSkyMaterial/Panorama`. See [PanoramaSkyMaterial](https://docs.godotengine.org/en/stable/classes/class_panoramaskymaterial.html).
 
-
 #### Sky Shader
 
 You can write your own sky material or look online for already written sky shaders. Place your `ShaderMaterial` in `WorldEnvironment/Environment/Sky`. For a shader developer there's no limit to what you can do. You could have clouds, stars, multiple suns, multiple moons. All of these features can provide reflective light that you'll see in reflections and psuedo bounce lighting.
-
 
 #### Sky3D
 
@@ -117,8 +106,6 @@ Sky3D renders a sun, moon, clouds, and fog. It's compatible with Godot's basic a
 **Tips:**
 
 * The Sky3D fog uses a `render_priority` of 100. This is relevant here because you want your foliage to render lower than this. However if you have text on screen with a Label3D, you want it to have a higher priority so it renders on top.
-
-
 
 ------------
 
@@ -134,7 +121,6 @@ There are lots of ways to get foliage assets. You need to look around, acquire, 
 * Trees can be made with [Treeit](https://www.evolved-software.com/treeit/treeit).
 * Make assets yourself in Blender.
 
-
 ------------
 
 ## Foliage Material
@@ -144,7 +130,6 @@ The default material in Godot is sub par for foliage. Here are some tips to impr
 Many of the options below can only be done in a custom shader. But you can setup a StandardMaterial, place it in a material slot, then right-click and choose `Convert To ShaderMaterial`. This will turn the existing configuration into a shader you can edit.
 
 The shader snippets below are incomplete. Where you see `void fragment() {` or `vertex()` it is assumed you will add the subsequent lines into that function; typically at the end. Study some shader tutorials to learn what you're doing if it's not working right.
-
 
 ### Texture Cards
 
@@ -170,7 +155,6 @@ void fragment() {
 }
 ```
 
-
 ### Normals
 
 A normal is the perpendular vector of any given point of an object. This helps the renderer figure out the appropriate direction to bounce a light ray. 
@@ -194,15 +178,7 @@ Like faces, each vertex also has a normal. If they are messed up, you might see 
 
 Vertex normals have a unique caveat when rendering foliage like thick tree canopies and bushes. First, let's look at real life. Notice how the canopies are made up of many individual elements, yet the overall lighting is very consistent with light on top and darkness on bottom.
 
-```{image} images/vertex_normals_photo.jpg
-:target: ../_images/vertex_normals_photo.jpg
-```
-
 Unfortunately, if you render foliage in the same way as other 3D objects, some meshes will be lit inconsistently. Observe this Poplar tree below with the default lighting on the left compared to the above real trees and a more desirable rendering.
-
-```{image} images/vertex_normals_3d.jpg
-:target: ../_images/vertex_normals_3d.jpg
-```
 
 To achieve the effect on the right, edit your mesh in Blender or another tool and reorient the vertex normals of the canopy as if they are extending outward from the origin of the mesh like an expanding sphere or dome. You will have to learn how your DCC can transfer vertex normals from one object to another, as a Blender tutorial is out of scope for this documentation. But you can learn more about the concept and applying it in DCCs here:
 * [https://ericchadwick.com/img/tree_shading_examples.html](https://ericchadwick.com/img/tree_shading_examples.html)
@@ -226,7 +202,6 @@ Normal maps are either in a format for DirectX systems, others are in OpenGL for
 
 You can convert between OpenGL and DirectX by inverting the green channel either in Photoshop, in the Godot import settings, or with the shader code below. The latter is useful to be able to quickly compare how the light reflects off of the leaves. Unlike with rocks, it's often much harder to visually tell them apart on foliage. Make sure you're looking at the front face of the texture card (see above). Add the line referencing `NORMAL_MAP.g` after your NORMAL_MAP texture lookup, then you can toggle the uniform to switch.
 
-
 ```glsl
 uniform bool directx_normals = false;
 
@@ -244,7 +219,6 @@ For a deeper explanation, this is partially caused by mipmap averaged alpha valu
 
 * This code makes trees maintain volume at a distance. You can change `log` to `log2` or even remove it for greater thickness.  This boosts the alpha value closer to 1.0 as the distance increases, which counteracts the issue with mipmap averaging against 0 alpha.
 
-
 ```glsl
 uniform float alpha_scissor_threshold : hint_range(0,1) = 0.5;
 uniform float alpha_antialiasing_edge : hint_range(0,1) = 0.3;
@@ -256,7 +230,6 @@ void fragment() {
 }
 ```
 
-
 * Alpha-to-coverage adjusts anti aliasing, which further helps foliage maintain density at a distance. Set the value to the size of your albedo texture, though there doesn't seem to be an issue if hard coded larger. e.g. 16384.
 
 ```glsl
@@ -266,7 +239,6 @@ void fragment() {
 	ALPHA_TEXTURE_COORDINATE = UV * vec2(albedo_texture_size);
 }
 ```
-
 
 ### Artifacts
 
@@ -302,7 +274,6 @@ void fragment() {
 	```
 
 * Usually you want to keep your values appropriately clamped or normalized or you will get rendering artifacts. E.g. `ROUGHNESS = clamp(roughness, 0., 1.); NORMAL_MAP = normalize(normal);`. Other times, it's useful to use values higher than the typical range. E.g. `ALBEDO` and `BACKLIGHT`. Don't be afraid to experiment to find appropriate value ranges. But test extreme values on multiple cards and drivers before shipping your game or they might give you more artifacts.
-
 
 ### Conserve VRAM
 

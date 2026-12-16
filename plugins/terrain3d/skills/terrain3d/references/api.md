@@ -2,7 +2,6 @@
 
 Generated from Terrain3D's `doc/doc_classes/*.xml`. Godot built-in types are named as-is.
 
-
 ## Terrain3D (inherits Node3D)
 
 Terrain3D is a high performance, editable terrain system for Godot 4. It provides a clipmap based terrain that supports terrains from 64x64m up to 65.5x65.5km with multiple LODs, 32 textures, and editor tools for importing or creating terrains.
@@ -164,7 +163,6 @@ await RenderingServer.frame_post_draw
 target_point = terrain.get_intersection(camera_pos, camera_dir, true)
 ```
 
-
 Possible return values:
 - If the terrain is hit, the intersection point is returned.
 - If there is no intersection, eg. the ray points towards the sky, it returns the maximum double float value `Vector3(3.402823466e+38F,...)`. You can check this case with this code: `if point.z > 3.4e38:`
@@ -214,11 +212,9 @@ Corresponds to Godot's `Image.CompressMode.COMPRESS_ETC2`
 - `CompressMode.COMPRESS_ASTC = 4` The latest high quality mobile compression algorithm.
 Corresponds to Godot's `Image.CompressMode.COMPRESS_ASTC`.
 
-
 ## Terrain3DAssetResource (inherits Resource)
 
 Abstract base class for `Terrain3DMeshAsset` and `Terrain3DTextureAsset`.
-
 
 ## Terrain3DAssets (inherits Resource)
 
@@ -269,7 +265,6 @@ path - specifies a directory and file name to use from now on.
 - `MAX_TEXTURES = 32` Hard coded maximum number of textures, with IDs in the range of 0-31. Cannot easily be expanded.
 - `MAX_MESHES = 256` Limit of the maximum number of meshes. Arbitrary, easily expanded.
 
-
 ## Terrain3DCollision (inherits Object)
 
 This class manages collision.
@@ -303,7 +298,6 @@ There's no ability built into Godot to change physics material parameters based 
 - `CollisionMode.DYNAMIC_EDITOR = 2` Collision shapes are generated around the camera as it moves; in the editor and in game. Enable `View Gizmos` in the viewport menu to see them.
 - `CollisionMode.FULL_GAME = 3` Collision shapes are generated for all regions in game only. One shape per region.
 - `CollisionMode.FULL_EDITOR = 4` Collision shapes are generated for all regions in the editor and in game. One shape per region. This mode is necessary for some 3rd party plugins to detect the terrain using collision. Enable `View Gizmos` in the viewport menu to see the collision mesh.
-
 
 ## Terrain3DData (inherits Object)
 
@@ -487,9 +481,8 @@ The parameter contains the axis-aligned bounding box of the area edited.
 - `HeightFilter.HEIGHT_FILTER_NEAREST = 0` Samples the height map at the exact coordinates given.
 - `HeightFilter.HEIGHT_FILTER_MINIMUM = 1` Samples (1 << lod) * 2 heights around the given coordinates and returns the lowest.
 - `ExportMode.EXPORT_SLICES = 0` The terrain is exported in up to 16k slices, as many as are needed.
-- `ExportMode.EXPORT_REGIONS = 1` The terrain is exported as one Image per region. Filenames receive the region coordinates as a suffix, e.g. -01_03.exr
+- `ExportMode.EXPORT_REGIONS = 1` The terrain is exported as one Image per region. Filenames receive the region coordinates as a suffix, e.g. a `-01_03` suffix
 - `REGION_MAP_SIZE = 32` Hard coded number of regions on a side. The total number of regions is this squared.
-
 
 ## Terrain3DEditor (inherits Object)
 
@@ -556,7 +549,6 @@ Also see `Terrain3DInstancer.add_instances` and `Terrain3DInstancer.remove_insta
 - `Tool.INSTANCER = 9` Paint MultiMesh instances on the ground.
 - `Tool.REGION = 0` Add/remove regions.
 - `Tool.TOOL_MAX = 12` The number of elements in this enum.
-
 
 ## Terrain3DInstancer (inherits Object)
 
@@ -635,7 +627,6 @@ Update will regenerate the MultiMeshInstances. Disable for bulk adding, then cal
 
 - `InstancerMode.NORMAL = 1` Create MultiMeshInstance3Ds and render instances as normal.
 - `InstancerMode.DISABLED = 0` Disables creation of MultiMeshInstance3Ds and instances.
-
 
 ## Terrain3DMaterial (inherits Resource)
 
@@ -725,7 +716,6 @@ path - specifies a directory and file name to use from now on.
 - `UpdateFlags.UPDATE_ARRAYS = 3` Values in `TEXTURE_ARRAYS` and `REGION_ARRAYS` are assigned to the shader.
 - `UpdateFlags.FULL_REBUILD = 7` The shader is rebuilt, then all values in `UPDATE_ARRAYS` are assigned to the shader.
 
-
 ## Terrain3DMeshAsset (inherits Terrain3DAssetResource)
 
 This class manages meshes used for instancing. There are two broad types of meshes it can host.
@@ -797,7 +787,6 @@ Shadow impostors are disabled if this is set to 0 or if `cast_shadows` is set to
 - `GenType.TYPE_NONE = 0` No generated mesh is in use, likely because a scene file is used.
 - `GenType.TYPE_TEXTURE_CARD = 1` Generates a QuadMesh to be used as a texture card.
 - `GenType.TYPE_MAX = 2` Maximum value for this enum.
-
 
 ## Terrain3DRegion (inherits Resource)
 
@@ -872,7 +861,6 @@ After changing this data, call `Terrain3DInstancer.update_mmis` to rebuild the M
 - `MapType.TYPE_COLOR = 2` Color map - paints color and wetness on the terrain.
 - `MapType.TYPE_MAX = 3` The number of elements in this enum. Often used to specify all map types for functions that request one.
 
-
 ## Terrain3DTextureAsset (inherits Terrain3DAssetResource)
 
 A set of texture files and settings that gets added to a `Terrain3DAssets` resource. Textures must be prepared according to the [documentation](https://terrain3d.readthedocs.io/en/stable/docs/texture_prep.html).
@@ -908,7 +896,6 @@ Example: slightly lowering a cobblestone texture so the tops of the cobbles matc
 - `file_changed()` Emitted when `albedo_texture` or `normal_texture` are changed.
 - `id_changed(type: int, old_id: int, new_id: int)` Emitted when `id` is changed with the AssetType (TYPE_TEXTURE or TYPE_MESH), and old and new IDs.
 - `setting_changed()` Emitted when any setting is changed, other than id, albedo_texture, or normal_texture.
-
 
 ## Terrain3DUtil (inherits Object)
 

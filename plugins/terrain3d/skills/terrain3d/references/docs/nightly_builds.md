@@ -11,18 +11,9 @@ They are exactly the same construction as the releases except for the commit use
 
 2. Click the most recent successful build:
 
-```{image} images/build_workflow.png
-:target: ../_images/build_workflow.png
-```
-
 3. Download the artifact, which is just a zip file with a nightly build. You must be logged in to github to download it.
 
-```{image} images/build_artifact.png
-:target: ../_images/build_artifact.png
-```
-
 If have trouble with the unsigned macOS released builds or wish to contribute, learn how to [Build from Source](https://terrain3d.readthedocs.io/en/stable/docs/building_from_source.html) on your own system.
-
 
 ## PR Builds
 

@@ -7,7 +7,7 @@ description: >
   "Jolt is not colliding", "Jolt crashes on startup", "build Jolt as a DLL", "Jolt in Godot",
   "Jolt determinism", or asks how a Jolt class, shape, constraint or the simulation step works.
 metadata:
-  version: "0.1.5"
+  version: "0.1.6"
   jolt-version: "5.7.0 (master, 2026-12-14)"
 ---
 

@@ -13,7 +13,7 @@
       "name": "aions-jolt-physics",
       "source": "./plugins/jolt-physics",
       "description": "Unofficial helper for the Jolt Physics C++ library: setup, bodies, shapes, layers, vehicles, characters, determinism, and Godot/Unity integration.",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "author": {
         "name": "AIONS"
       },
@@ -29,7 +29,7 @@
       "name": "aions-terrain3d",
       "source": "./plugins/terrain3d",
       "description": "Unofficial helper for Terrain3D, the editable terrain for Godot 4: regions, sculpting, heightmaps, height queries, collision, foliage and performance.",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "author": {
         "name": "AIONS"
       },
@@ -45,7 +45,7 @@
       "name": "aions-effekseer",
       "source": "./plugins/effekseer",
       "description": "Unofficial helper for Effekseer, the open-source particle effect editor: nodes, triggers, dynamic parameters, export, and playing effects in Unity, Godot 4, Unreal Engine and C++.",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "author": {
         "name": "AIONS"
       },

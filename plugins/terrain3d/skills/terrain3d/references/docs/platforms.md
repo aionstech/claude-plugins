@@ -49,7 +49,6 @@ from other users.
 
 If bypassing Apple security is not working, or if approaching a release date, macOS users should [build from source](https://terrain3d.readthedocs.io/en/stable/docs/building_from_source.html) so you can sign the binaries with your own developer account.
 
-
 ## IOS
 
 As of Terrain3D 0.9.1 and Godot 4.2, iOS is reported to work with the following setup:
@@ -57,7 +56,7 @@ As of Terrain3D 0.9.1 and Godot 4.2, iOS is reported to work with the following 
 * In Terrain3DMaterial, set max_regions to 64-256 and keep region count under that.
 * Use textures that Godot imports (converts) such as PNG or TGA, not DDS.
 * Enable `Project Settings/Rendering/Textures/VRAM Compression/Import ETC2 ASTC`.
-* Set `Project Settings/Application/Config/Icon` to a valid file (eg `res://icon.svg`, the default in new Godot 4 projects, or a PNG).
+* Set `Project Settings/Application/Config/Icon` to a valid image file (new Godot 4 projects already have one).
 * The Terrain3D release includes iOS builds, however they aren't signed and may not work.
 * If needed, build the iOS library and make sure the binaries are placed where identified in `terrain.gdextension`:
 ```
@@ -67,17 +66,12 @@ As of Terrain3D 0.9.1 and Godot 4.2, iOS is reported to work with the following 
 
 * Select `Project/Export`, Add the iOS export preset and configure with `App Store Team ID` and `Bundle Identifier`, then export.
 
-```{image} images/ios_export.png
-:target: ../_images/ios_export.png
-```
-
 Once it has been exported, you can open it in XCode, run locally, or on your device.
 
 Further reading:
 * [Issue 218](https://github.com/TokisanGames/Terrain3D/issues/218)
 * [PR 219](https://github.com/TokisanGames/Terrain3D/pull/219)
 * [PR 295](https://github.com/TokisanGames/Terrain3D/pull/295)
-
 
 ## Android
 
@@ -96,7 +90,6 @@ Further reading:
 * [Issue 137](https://github.com/TokisanGames/Terrain3D/issues/137)
 * [Issue 197](https://github.com/TokisanGames/Terrain3D/issues/197)
 
-
 ## Steam Deck
 
 As of Terrain3D v0.9.1 and Godot 4.2, the first generation Steam Deck is reported working, running the demo at 200+ fps.
@@ -109,11 +102,9 @@ The user got it working with the following:
 Further reading:
 * [Issue 220](https://github.com/TokisanGames/Terrain3D/issues/220#issuecomment-1837552459)
 
-
 ## WebGL
 
 The releases and nightly builds include a web build, but web exports are very experimental. We have had success on some platforms. See the progress and setup instructions in [Issue 502](https://github.com/TokisanGames/Terrain3D/issues/502).
-
 
 Supported Renderers
 ====================

@@ -4,27 +4,17 @@ Navigation in games is quite a broad and sometimes complex topic. A full descrip
 
 This page describes how to bake a nav mesh (navigation mesh) for your terrain.
 
-
 ## Setting Up Navigation
 
 Nav meshes take a long time to bake, and in most games, it would be wasteful to generate vast amounts of navigation data for areas that navigation agents aren't going to use. So by default, all terrain is un-navigable. To make parts of it navigable, you must use the Navigable terrain tool. Navigable areas appear in dark magenta when this tool is selected.
 
-```{image} images/nav_painting.png
-:target: ../_images/nav_painting.png
-```
-
 Next, you will need a `NavigationRegion3D` node. If you don't already have one, Terrain3D provides a convenient tool to set one up for you. Select your `Terrain3D` node, then in the `Terrain3D` menu on top, click `Set up Navigation`.
-
-```{image} images/terrain3d_menu.png
-:target: ../_images/terrain3d_menu.png
-```
 
 The same steps can be performed manually if you prefer:
 
 1. Create a `NavigationRegion3D` node.
 2. Assign it a blank `NavigationMesh` resource. Review and adjust the settings on it if you need to.
 3. If using the default source geometry mode, move the `Terrain3D` node to be a child of the new `NavigationRegion3D` node. Otherwise, if you selected one of the group-based modes, add the Terrain3D node to the group.
-
 
 ## Baking a Nav Mesh
 
@@ -34,10 +24,6 @@ Once navigation has been set up, baking and re-baking it is straight-forward:
 2. In Terrain3D menu, click `Bake NavMesh`. This can take a long time to complete.
 
 Note that the standard `Bake NavMesh` button that `NavigationRegion3D` provides will not generate a nav mesh for Terrain3D (see [godot-proposals#5138](https://github.com/godotengine/godot-proposals/issues/5138)). Only use the Terrain3D baker, which appears whenever you click the `Terrain3D` node or any `NavigationRegion3D` nodes. 
-
-```{image} images/nav_baking.png
-:target: ../_images/nav_baking.png
-```
 
 Note: After loading a scene and clicking a NavigationRegion3D, the menu won't appear until after Terrain3D has been clicked.
 
@@ -51,17 +37,11 @@ You can also play with the `NavigationDemo.tscn` and `CodeGeneratedDemo.tscn` sc
  </video>
 </figure>
 
-
 ## Tips
 
 ### Enable visible navigation for debugging
 
 This option enables a blue overlay mesh that displays where the navigation mesh exists.
-
-```{image} images/nav_debugging.png
-:target: ../_images/nav_debugging.png
-```
-
 
 ### How to remove navigation or hide the purple indication
 
@@ -69,11 +49,9 @@ You can remove navigation from the terrain by painting while holding down <kbd>C
 
 You can hide the purple indication for where navigation is by clicking any tool in the toolbar other than Navigation.
 
-
 ### Save NavigationMesh resources to disk
 
 NavigationMesh resources can bloat the size of your scene. It's recommended to save these resources to disk in binary format with the `.res` extension.
-
 
 ### Use multiple nav meshes in large scenes
 
@@ -85,18 +63,15 @@ If you have a very large scene in, for example, an open world RPG, it's better t
 2. Define the [`filter_baking_aabb`](https://docs.godotengine.org/en/stable/classes/class_navigationmesh.html#class-navigationmesh-property-filter-baking-aabb) on each nav mesh, so that it only bakes objects within its own area.
 3. To use the same Terrain3D node with multiple NavigationRegion3Ds, change the nav meshes to use one of the group modes [`SOURCE_GEOMETRY_GROUPS_*` modes](https://docs.godotengine.org/en/stable/classes/class_navigationmesh.html#class-navigationmesh-property-geometry-source-geometry-mode), add the Terrain3D node to that group and bake. Alternatively, using the default `SOURCE_GEOMETRY_ROOT_NODE_CHILDREN` mode, add Terrain3D as a child of one NavigationRegion3D and bake navigation with the Terrain3D menu. Then move it as a child of the next and bake.
 
-
 ## Common Issues
 
 ### Navigation won't generate where foliage instances have been placed.
 
 Change [NavigationMesh.parsed_geometry_type](https://docs.godotengine.org/en/stable/classes/class_navigationmesh.html#class-navigationmesh-property-geometry-parsed-geometry-type) from `Mesh Instance` (visual) to `Static Colliders`.
 
-
 ### NavigationMeshSourceGeometryData3D is empty. Parse source geometry first.
 
 The engine produces this error if there's nothing for a NavigationRegion3D to generate a nav mesh from. The most likely cause, if you're using Terrain3D, is that you haven't painted any parts of the terrain as navigable.
-
 
 ### Navigation map synchronization error
 
@@ -104,11 +79,9 @@ The engine produces this error if there's nothing for a NavigationRegion3D to ge
 
 There are several possible causes for this. If the `cell_size` of your nav mesh matches the `cell_size` in your project settings, it's currently believed to be caused by [an engine bug](https://github.com/godotengine/godot/issues/85548). This error message shouldn't affect the usability of your nav meshes.
 
-
 ### The Nav mesh is broken over steep slopes
 
 The NavigationRegion3D has settings for adjusting the slope you wish to allow in your nav mesh. Adjust those settings, and review the other settings available in Godot's documentation.
-
 
 ### Agents get stuck on collisions, run in circles, go off the nav mesh, or fail to find obvious paths
 
@@ -117,7 +90,6 @@ Developing good path-following behaviors is a very complex topic, far beyond the
 You can try repainting an area and regenerating the nav mesh.
 
 Making reasonable fallback behaviors, when you're able to detect in a script that something has gone awry, can also help.
-
 
 ## Baking a Nav Mesh at Runtime
 

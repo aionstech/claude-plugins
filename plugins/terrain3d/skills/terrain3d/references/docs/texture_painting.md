@@ -5,7 +5,6 @@ Texturing the Terrain
 
 Once your texture files have been prepared, this document describes how to use them to texture your terrain.
 
-
 ### Adding a Texture Set
 1. Once you've [created your textures](texture_prep.md), place them in your Godot project folder.
 2. Set the appropriate Import settings for them as defined in [compression formats](texture_prep.md#compression-format).
@@ -13,13 +12,11 @@ Once your texture files have been prepared, this document describes how to use t
 4. Drag your texture file for albedo+height from the `FileSystem` panel into the albedo slot. Drag your normal+roughness texture into the normal slot. 
 5. In the inspector, name the texture and adjust the other settings as needed.
 
-
 ### Managing the Texture List
 * Unused texture slots take up memory with the default generated textures. Remove unused slots.
 * Right-click any texture slot in the Asset Dock to bring it into edit mode.
 * Middle-click any texture slot to clear or delete it. You can only delete the last texture in the list.
 * Reorder textures by changing the texture id. This will change the texture rendered in the viewport as it does not change the values painted on the control map. In the future we'll add image processing tools that will allow changing texture ids painted on the terrain.
-
 
 ## Texture Painting
 
@@ -32,7 +29,6 @@ There are a handful of tools to familiarize yourself with:
 * The material has an option to enable or disable the autoshader for the whole terrain.
 * The `Debug Views/Autoshader` displays where the terrain is automatically or manually textured.
 
-
 ### Manual Painting Technique
 
 Painting with natural mixing is easy to do as long as your texture sets have height textures, they are quality textures, and you use the correct technique as follows.
@@ -44,7 +40,6 @@ Painting with natural mixing is easy to do as long as your texture sets have hei
 * Example: Use the Paint tool for both a grass field and a dirt pathway. Then use the Spray tool and repeatedly switch between grass and dirt to blend the edges of the path randomly until it looks realistic.
 * Use the [control texture](../api/class_terrain3dmaterial.rst#class-terrain3dmaterial-property-show-control-texture) and [control blend](../api/class_terrain3dmaterial.rst#class-terrain3dmaterial-property-show-control-blend) debug views to understand how your textures are painted and blended. 
 
-
 ### Autoshading
 New regions are set to enable the autoshader by default. If you started using Terrain3D before the autoshader was added, all of your regions are set to manual shading. To enable it:
 * In the material, enable the autoshader.
@@ -52,7 +47,6 @@ New regions are set to enable the autoshader by default. If you started using Te
 * Use the `Autoshader` tool and paint over the areas you want to be autoshaded.
 
 Enabling the autoshader will not change your manually painted textures. In autoshaded regions, the shader will ignore your manual painting, but it's still there and will be visible any time you disable the autoshader in the material or by painting.
-
 
 ### Mixing Manual Painting & the Autoshader
 Since the paint brushes will disable the autoshader, it's easy to make artifacts appear without the right process. This technique will allow you to achieve seamless painting using both the autoshader and manual painting. 
@@ -66,7 +60,6 @@ Let's say we want to paint a pathway through grass, surrounded by autoshaded hil
 
 You can see the manual painting technique is the same as above. The key step here is invisibly carving out a manually painted section by laying down a base texture the same as the autoshader. If you go too far out with the manual painting, you can use the `Autoshader` tool to bring it back in.
 
-
 ## Painting Angle & Scale
 
 Both the `Paint Base Texture` and `Spray Overlay Texture` tools have Angle and Scale modifiers, which allow painting textures at different angles and scales. This can be useful for creating paths, water embankments, and generally having textures more closely follow terrain features.
@@ -77,20 +70,13 @@ Paint/Spray brushes have toggleable options for Texture, Angle, and Scale, meani
 
 You can paint Angle and Scale on top of the autoshader.
 
-
 ## Color Painting
 
 In addition to painting textures, you can also paint colors on the terrain. There are two primary uses for the colormap.
 
-
 ### 1. GIS Applications
 
 You can import a full image such as a satellite photo, and enable the color map debug view for GIS visualization.
-
-```{image} images/gis.png
-:target: ../_images/gis.png
-```
-
 
 ### 2. Color Variation
 
@@ -101,7 +87,6 @@ Try painting your terrain with subtle light grays, greens and browns to add dept
 Paint white to reset.
 
 You can paint with the colormap on top of the autoshader. You can also use the picker to select a colormap value from the terrain.
-
 
 ## Painting Wetness
 

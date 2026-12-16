@@ -9,7 +9,6 @@ At its core, the current texture painting and rendering system is a vertex paint
 
 The following describes the various elements of the shader in a linear fashion to help you understand how it works.
 
-
 ## Texture Lookup Methods
 
 First some terminology and notes about the various methods used to retreive a texture value. 
@@ -27,7 +26,6 @@ Here's a quick summary of potential operations we might use to retreive a texel:
 
 `texture*()` functions interpolate from multiple samples of the texture map if linear filtering is enabled. Using either nearest filtering or `texelFetch()` disables interpolation.
 
-
 ## Uniforms
 
 [Terrain3DMaterial](../api/class_terrain3dmaterial.rst) exposes uniforms found in the shader, including any you have added. Uniforms that begin with `_` are considered private and are hidden, but you can still access them via code. See [Tips](tips.md#accessing-private-shader-variables).
@@ -36,7 +34,6 @@ These notable [Terrain3DData](../api/class_terrain3ddata.rst) arrays are passed 
 * [_region_map](../api/class_terrain3ddata.rst#class-terrain3ddata-method-get-region-map), [_region_locations](../api/class_terrain3ddata.rst#class-terrain3ddata-property-region-locations) store the location and ID of each region
 * [_height_maps](../api/class_terrain3ddata.rst#class-terrain3ddata-property-height-maps), [_control_maps](../api/class_terrain3ddata.rst#class-terrain3ddata-property-control-maps), and [_color_maps](../api/class_terrain3ddata.rst#class-terrain3ddata-property-color-maps) store the elevation, texture layout, and colors of the terrain, indexed by region ID
 * [_texture_array_albedo](../api/class_terrain3dassets.rst#class-terrain3dassets-method-get-albedo-array-rid), [_texture_array_normal](../api/class_terrain3dassets.rst#class-terrain3dassets-method-get-normal-array-rid) store the ground textures, indexed by texture ID
-
 
 ## Vertex() & Supporting Functions
 
@@ -50,11 +47,9 @@ If the optional world noise is enabled, it generates fractal brownian noise whic
 
 As `render_mode skip_vertex_transform` is used, we apply the necessary matrix transforms to set the final `VERTEX` position, matching the collision mesh.
 
-
 ## Fragment()
 
 `fragment()` is run for every screen pixel in which the terrain mesh appears on screen. This is many more times than the number of vertices.
-
 
 ### Grid Offsets, Weights and Derivatives
 
@@ -64,12 +59,7 @@ The lookup grid and blend weights are initially calculated here, as they are use
 
 To see the grid, add this at the end of the shader `ALBEDO *= vec3(round(weight), 0.0) + .5;` which shows horizontal stripes in red, and vertical stripes in green. The inverse is stored in `invert`, so where horizontal stripes alternate `red, black, red`, this has `black, red, black`. You can see the vertices if you enable `Debug Views / Vertex Grid`, as shown.
 
-```{image} images/sh_mirror.png
-:target: ../_images/sh_mirror.png
-```
-
 A determination is made with the base derivatives, of whether it is reasonable to skip all additional lookups required to do the bilinear blend. Skipping this can save a significant amount of bandwidth and processing for the GPU depending on how much of the screen is occupied by distant terrain. It's worth noting that as this is calculated from screen space derivatives, it is independent of screen resolution.
-
 
 ### Normal Calculation
 
@@ -78,7 +68,6 @@ The next step is calculating the terrain normals. Clipmap terrain vertices are f
 We use `texelFetch()` to read the height values on each vertex without any automatic interpolation. These values are used to generate a set of normals per-index, and an interpolated value for smooth normals. Using `texture()` here would not only trigger many additional lookups of adjacent vertices for interpolation, but also create artifacts when interpolating across region boundaries.
 
 Generating normals in the shader works fine, and modern GPUs can easily handle the load of the additional height lookups and the on-the-fly calculations. Doing this saves 3-4MB VRAM per region (sized at 1024) instead of pre-generating a normal map and passing it to the shader.
-
 
 ### Material Creation
 
@@ -97,7 +86,6 @@ This allows smooth interpolation and better blend shaping across the points duri
 The textures at each vertex are looked up and accumulated, the weight for each lookup is modified by the texture height value, sharpness, and potentially the world normal. The world space normal blend adjustment takes the normal map value of the texture in the base layer and uses it to modify the blend weight of the overlay layer of the same point. 
 
 Where possible, texture lookups are branched and in some cases only 2 samples are required, bringing VRAM bandwith requirements to a minimum.
-
 
 ### Texture Sampling - Splat Map vs Index Map
 
@@ -136,11 +124,9 @@ As for usage of the two techniques:
 
 * Terrain3D - Only 2 textures can stored in a vertex. However pixels are interpolated between the 4 adjacent vertices, so can easily blend between up to 4 textures based on painted blend value, height textures, and material settings. Thus getting a natural looking blend is easily doable if textures are properly setup with heights, using [the right technique](texture_painting.md#manual-painting-technique).
 
-
 ### Calculating Weights & Applying PBR
 
 Since each terrain pixel exists within four points on a grid, we can use bilinear interpolation to calculate weights based on how close we are to each grid point. e.g. The current pixel is 75% to the next X and 33% to the next Y, which gives us a weighted strength for the texture values from each adjacent point. We lookup the 4 adjacent textures, take the weighted average, and apply height blending to calculate our final value.
-
 
 The color map and macro variation are multiplied onto the albedo channel. Then all PBR values are sent to the GPU.
 

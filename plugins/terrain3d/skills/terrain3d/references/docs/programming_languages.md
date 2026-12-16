@@ -2,11 +2,6 @@
 
 Terrain3D is a GDExtension, so any language Godot supports can access it. This includes GDScript, C#, Rust, Python and other languages that can call Godot’s ClassDB.
 
-
-```{image} images/integrating_gdextension.jpg
-:target: ../_images/integrating_gdextension.jpg
-```
-
 There are two ways to access Terrain3D:
 
 * **Bindings** — Typed wrappers. Recommended. Currently only available for GDScript and C#.
