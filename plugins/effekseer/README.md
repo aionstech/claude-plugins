@@ -10,7 +10,7 @@ Add it from Claude's plugin directory. It is also listed in the AIONS plugin mar
 
 ## What it does
 
-The `effekseer` skill loads when you ask about Effekseer: building effects from nodes, spawning, triggers and dynamic parameters, renderers and materials, exporting and recording, and playing effects in an engine. It covers installing each official plugin, the components and API calls to play and control effects, URP and HDRP setup in Unity, live editing over the network, and the problems people hit most (version mismatches, effects too small, missing textures).
+The `effekseer` skill loads when you ask about Effekseer: building effects from nodes, spawning, triggers and dynamic parameters, renderers and materials, exporting and recording, and playing effects in an engine. It covers getting each official plugin running, the components and API calls to play and control effects, URP and HDRP setup in Unity, live editing over the network, and the problems people hit most (version mismatches, effects too small, missing textures).
 
 ## Contents
 

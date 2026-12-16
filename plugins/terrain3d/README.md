@@ -10,7 +10,7 @@ Add it from Claude's plugin directory. It is also listed in the AIONS plugin mar
 
 ## What it does
 
-The `terrain3d` skill loads when you ask about Terrain3D: installing and enabling it, adding a terrain, sculpting and painting, importing heightmaps, querying heights, collision, foliage, navigation, rendering problems and performance. It answers from Terrain3D's own documentation and a reference of every class, property, method and signal generated from its class docs.
+The `terrain3d` skill loads when you ask about Terrain3D: enabling it, adding a terrain, sculpting and painting, importing heightmaps, querying heights, collision, foliage, navigation, rendering problems and performance. It answers from Terrain3D's own documentation and a reference of every class, property, method and signal generated from its class docs.
 
 ## Contents
 

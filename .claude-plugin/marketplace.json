@@ -29,7 +29,7 @@
       "name": "aions-terrain3d",
       "source": "./plugins/terrain3d",
       "description": "Unofficial helper for Terrain3D, the editable terrain for Godot 4: regions, sculpting, heightmaps, height queries, collision, foliage and performance.",
-      "version": "0.1.7",
+      "version": "0.1.8",
       "author": {
         "name": "AIONS"
       },
@@ -45,7 +45,7 @@
       "name": "aions-effekseer",
       "source": "./plugins/effekseer",
       "description": "Unofficial helper for Effekseer, the open-source particle effect editor: nodes, triggers, dynamic parameters, export, and playing effects in Unity, Godot 4, Unreal Engine and C++.",
-      "version": "0.1.3",
+      "version": "0.1.4",
       "author": {
         "name": "AIONS"
       },
