@@ -15,6 +15,10 @@ Add the AIONS marketplace once, then install the Jolt Physics plugin.
 
 ## Try it in Claude Code
 
+![A box falls through the floor until both collision filters allow contact.](../../demos/jolt-physics.gif)
+
+*12-second illustrated walkthrough based on the bundled references. Try the prompt below with the plugin installed.*
+
 **Why does my box fall through the floor?**
 
 > My dynamic box falls through a static floor in Jolt Physics 5.7. Walk through both ShouldCollide filters in the bundled HelloWorld example. Which layer pairs should pass, and where should I log the values in my own code?

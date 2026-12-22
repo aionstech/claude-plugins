@@ -1,12 +1,12 @@
 # AIONS Claude plugins for game developers
 
-Pick a problem below to try a prompt in Claude Code. Each example links to the bundled documentation or source so you can check the answer against your project.
+Watch a 12-second illustrated walkthrough, then try the matching prompt in Claude Code. Each example links to the bundled documentation or source so you can check the answer against your project.
 
-| | Plugin | Try a debugging prompt |
-|---|---|---|
-| <img src="plugins/jolt-physics/.claude-plugin/icon.png" width="36" height="36" alt=""> | [**Jolt Physics**](plugins/jolt-physics)<br>C++ · Jolt 5.7 | [Why does my box fall through the floor?](plugins/jolt-physics/README.md#try-it-in-claude-code) |
-| <img src="plugins/terrain3d/.claude-plugin/icon.png" width="36" height="36" alt=""> | [**Terrain3D**](plugins/terrain3d)<br>Godot 4.5+ · Terrain3D 1.1 | [Why is my imported terrain almost flat?](plugins/terrain3d/README.md#try-it-in-claude-code) |
-| <img src="plugins/effekseer/.claude-plugin/icon.png" width="36" height="36" alt=""> | [**Effekseer**](plugins/effekseer)<br>Unity 6 · Effekseer 1.80 | [Why do my particles disappear on Low quality?](plugins/effekseer/README.md#try-it-in-claude-code) |
+| | Plugin | Try a debugging prompt | Demo |
+|---|---|---|---|
+| <img src="plugins/jolt-physics/.claude-plugin/icon.png" width="36" height="36" alt=""> | [**Jolt Physics**](plugins/jolt-physics)<br>C++ · Jolt 5.7 | [Why does my box fall through the floor?](plugins/jolt-physics/README.md#try-it-in-claude-code) | [Watch GIF](demos/jolt-physics.gif) |
+| <img src="plugins/terrain3d/.claude-plugin/icon.png" width="36" height="36" alt=""> | [**Terrain3D**](plugins/terrain3d)<br>Godot 4.5+ · Terrain3D 1.1 | [Why is my imported terrain almost flat?](plugins/terrain3d/README.md#try-it-in-claude-code) | [Watch GIF](demos/terrain3d.gif) |
+| <img src="plugins/effekseer/.claude-plugin/icon.png" width="36" height="36" alt=""> | [**Effekseer**](plugins/effekseer)<br>Unity 6 · Effekseer 1.80 | [Why do my particles disappear on Low quality?](plugins/effekseer/README.md#try-it-in-claude-code) | [Watch GIF](demos/effekseer.gif) |
 
 All three plugins are **unofficial**. They are not made, reviewed or endorsed by the authors of Jolt Physics, Terrain3D or Effekseer. Each one answers from that project's own documentation and source; anything copied or adapted keeps its original MIT licence.
 

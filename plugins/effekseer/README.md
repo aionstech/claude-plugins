@@ -15,6 +15,10 @@ Add the AIONS marketplace once, then install the Effekseer plugin.
 
 ## Try it in Claude Code
 
+![Particles disappear on Low quality and return after the renderer feature is added.](../../demos/effekseer.gif)
+
+*12-second illustrated walkthrough based on the bundled references. Try the prompt below with the plugin installed.*
+
 **Why do my particles disappear on Low quality?**
 
 > My Effekseer effect plays on High but disappears on Low in Unity 6 URP. Both presets use the same scene. Show me how to find the renderer used by each preset and check whether it draws the effect layer.

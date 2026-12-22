@@ -15,6 +15,10 @@ Add the AIONS marketplace once, then install the Terrain3D plugin.
 
 ## Try it in Claude Code
 
+![A heightmap expands from a one-metre range to a 200-metre elevation range.](../../demos/terrain3d.gif)
+
+*12-second illustrated walkthrough based on the bundled references. Try the prompt below with the plugin installed.*
+
 **Why is my imported terrain almost flat?**
 
 > My Terrain3D heightmap ranges from 0 to 1. I want the lowest point at -20 m and the peak at 180 m. Which import_scale and height_offset should I use? Show the calculation for the midpoint too.
