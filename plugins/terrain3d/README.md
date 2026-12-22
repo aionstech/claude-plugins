@@ -4,9 +4,26 @@
 
 Gives Claude working knowledge of Terrain3D (https://github.com/TokisanGames/Terrain3D, version 1.1.0, for Godot 4.5 and later).
 
-## Getting it
+## Install in Claude Code
 
-Add it from Claude's plugin directory. It is also listed in the AIONS plugin marketplace, described on the repository's main page: https://github.com/aionstech/claude-plugins
+Add the AIONS marketplace once, then install the Terrain3D plugin.
+
+```text
+/plugin marketplace add aionstech/claude-plugins
+/plugin install aions-terrain3d@aions-plugins
+```
+
+## Try it in Claude Code
+
+**Why is my imported terrain almost flat?**
+
+> My Terrain3D heightmap ranges from 0 to 1. I want the lowest point at -20 m and the peak at 180 m. Which import_scale and height_offset should I use? Show the calculation for the midpoint too.
+
+For your own terrain, include the image format, actual pixel range and target elevations.
+
+**Check the answer.** The [import guide](skills/terrain3d/references/docs/import_export.md) applies scale before offset. With a scale of 200 and an offset of -20, a midpoint of 0.5 becomes 80 m. If your file already contains elevations in metres, check its range before scaling it again.
+
+[Try another Terrain3D example on Neural Softwares](https://ns.aions.click/plugins/terrain3d/?utm_source=github&utm_medium=referral&utm_campaign=claude_plugins&utm_content=terrain3d) · [Explore all three plugins](../../README.md)
 
 ## What it does
 

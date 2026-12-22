@@ -4,9 +4,26 @@
 
 Gives Claude working knowledge of Effekseer (https://github.com/effekseer/Effekseer, version 1.80), the open-source particle effect editor, and its official runtimes for Unity, Godot 4, Unreal Engine and C++.
 
-## Getting it
+## Install in Claude Code
 
-Add it from Claude's plugin directory. It is also listed in the AIONS plugin marketplace, described on the repository's main page: https://github.com/aionstech/claude-plugins
+Add the AIONS marketplace once, then install the Effekseer plugin.
+
+```text
+/plugin marketplace add aionstech/claude-plugins
+/plugin install aions-effekseer@aions-plugins
+```
+
+## Try it in Claude Code
+
+**Why do my particles disappear on Low quality?**
+
+> My Effekseer effect plays on High but disappears on Low in Unity 6 URP. Both presets use the same scene. Show me how to find the renderer used by each preset and check whether it draws the effect layer.
+
+Include the render pipeline asset assigned to each quality level and the layer of the effect object.
+
+**Check the answer.** Open the [Unity integration notes](skills/effekseer/references/unity.md). Each active renderer needs the EffekseerURPRenderPassFeature. Check its layer mask before changing the effect or exporting it again.
+
+[Try another Effekseer example on Neural Softwares](https://ns.aions.click/plugins/effekseer/?utm_source=github&utm_medium=referral&utm_campaign=claude_plugins&utm_content=effekseer) · [Explore all three plugins](../../README.md)
 
 ## What it does
 

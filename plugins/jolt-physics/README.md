@@ -4,9 +4,26 @@
 
 Gives Claude working knowledge of the Jolt Physics library (https://github.com/jrouwe/JoltPhysics, version 5.7.0, December 2026).
 
-## Getting it
+## Install in Claude Code
 
-Add it from Claude's plugin directory. It is also listed in the AIONS plugin marketplace, described on the repository's main page: https://github.com/aionstech/claude-plugins
+Add the AIONS marketplace once, then install the Jolt Physics plugin.
+
+```text
+/plugin marketplace add aionstech/claude-plugins
+/plugin install aions-jolt-physics@aions-plugins
+```
+
+## Try it in Claude Code
+
+**Why does my box fall through the floor?**
+
+> My dynamic box falls through a static floor in Jolt Physics 5.7. Walk through both ShouldCollide filters in the bundled HelloWorld example. Which layer pairs should pass, and where should I log the values in my own code?
+
+Share the object layers assigned to both bodies and your broad-phase layer mapping.
+
+**Check the answer.** Compare the two filters in the [HelloWorld example](skills/jolt-physics/examples/hello-world.md). One checks an object layer against a broad-phase layer. The other checks two object layers. A rejected pair at either stage can explain the missing contact.
+
+[Try another Jolt Physics example on Neural Softwares](https://ns.aions.click/plugins/jolt-physics/?utm_source=github&utm_medium=referral&utm_campaign=claude_plugins&utm_content=jolt-physics) · [Explore all three plugins](../../README.md)
 
 ## What it does
 
